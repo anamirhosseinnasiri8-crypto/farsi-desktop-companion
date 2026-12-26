@@ -60,6 +60,8 @@ Feedback and reproducible issues are welcome. Please use synthetic examples rath
 
 **Persian beta-test guide / راهنمای آزمایش فارسی:** [docs/BETA-TESTING.fa.md](docs/BETA-TESTING.fa.md) — prerequisites, safe manual scenarios, reproducible issue reporting, and an unfinished release-readiness checklist.
 
+**Windows beta release readiness / آمادگی انتشار ویندوز:** [docs/WINDOWS-BETA-RELEASE.fa.md](docs/WINDOWS-BETA-RELEASE.fa.md) — known blockers and a read-only preflight. No verified installer is available yet.
+
 ## فارسی
 
 هدف این پروژه کاهش فاصله میان دستیارهای هوش مصنوعی دسکتاپ و نیازهای کاربران فارسی‌زبان است، به‌خصوص ترکیب گفتار فارسی، شناخت صفحه و انجام کارهای واقعی در ویندوز. قابلیت‌ها هنوز آزمایشی‌اند و توسعه و آزمون آن‌ها ادامه دارد. نسخهٔ فعلی توسعه‌ای بر پروژهٔ متن‌باز Nus Companion است و اعتبار و مجوز سازندگان اصلی را حفظ می‌کند.
