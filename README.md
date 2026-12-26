@@ -34,10 +34,10 @@ npm run setup:embed
 npm run start:companion
 ```
 
-Run the Persian regression tests:
+Run the Persian regression tests from the repository root (the runner discovers test files and returns a nonzero exit code on failure):
 
 ```sh
-node --test companion/test/persian-*.test.js
+node scripts/test-persian.cjs
 ```
 
 No separate verified Persian installer has been published here. The upstream installer is not an installer for this fork; see the [original README](docs/UPSTREAM-README.md) for inherited setup requirements.
