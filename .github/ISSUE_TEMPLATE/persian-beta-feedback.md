@@ -8,7 +8,7 @@ assignees: ""
 
 **این گزارش عمومی است.** لطفاً هیچ کلید API، فایل خصوصی، صوت واقعی، تصویر حاوی اطلاعات شخصی یا متن محرمانه‌ای ارسال نکنید. برای آسیب‌پذیری امنیتی قابل سوءاستفاده، از انتشار عمومی جزئیات خودداری کنید.
 
-راهنمای آزمون: [BETA-TESTING.fa.md](../../docs/BETA-TESTING.fa.md).
+راهنمای آزمون: [BETA-TESTING.fa.md](https://github.com/anamirhosseinnasiri8-crypto/farsi-desktop-companion/blob/main/docs/BETA-TESTING.fa.md).
 
 ### محیط آزمایش / Environment
 
