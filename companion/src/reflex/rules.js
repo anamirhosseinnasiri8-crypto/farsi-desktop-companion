@@ -1,3 +1,4 @@
+// Modified in the Farsi Desktop Companion derivative (2026). See README and LICENSE.
 'use strict';
 // Rule-based routing for when the classifier service is not configured.
 //
@@ -36,6 +37,9 @@ const RULES = [
   ['mute', lead('(?:un)?mute')],
   ['play_pause', lead('play|pause|resume')],
   ['screenshot', lead('(?:take )?(?:a )?screenshot|screen shot')],
+  // Whole sentence only: "scroll down to the prices and click buy" is a task, not one key.
+  ['scroll_down', new RegExp('^' + POLITE + '(?:scroll|page) down(?: (?:the |this )?(?:page|screen|window))?[\\s.!]*$', 'i')],
+  ['scroll_up', new RegExp('^' + POLITE + '(?:scroll|page) up(?: (?:the |this )?(?:page|screen|window))?[\\s.!]*$', 'i')],
   ['brief', lead('what(?:\'s| is) on my plate|what(?:\'s| is) my day|my (?:day|agenda|priorities)|brief me|what do i have (?:today|on today|going on|on my plate)|what(?:\'s| is) (?:on )?(?:today|my schedule)')],
   ['open_site', lead('(?:open|go to|pull up|bring up|launch) (?:the )?(?:website|site)|(?:open|go to|pull up|bring up) [a-z0-9.-]+ ?(?:dot|\\.) ?(?:com|org|net|ai|io|dev|app|co|edu|gov)')],
   ['open_app', lead('(?:open(?: up)?|launch|start|switch to|bring up|pull up|go to)')],

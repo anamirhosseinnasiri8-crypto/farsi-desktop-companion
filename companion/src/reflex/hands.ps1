@@ -1,3 +1,4 @@
+# Modified in the Farsi Desktop Companion derivative (2026). See README and LICENSE.
 # Nus reflex hands: the only process in the Companion that presses keys.
 # Kept apart from win/probe.ps1 on purpose: the probe's promise is that it only
 # ever reads the screen, and that promise is tested. This sidecar is started
@@ -33,6 +34,47 @@ public static class NusHands {
   [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetWindowTextW(IntPtr h, System.Text.StringBuilder s, int n);
   public static string Title(IntPtr h) { var sb = new System.Text.StringBuilder(1024); GetWindowTextW(h, sb, 1024); return sb.ToString(); }
   [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+  // Local change: the open windows, for closing one by name.
+  public delegate bool EnumProc(IntPtr h, IntPtr l);
+  [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc cb, IntPtr l);
+  [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
+  [DllImport("user32.dll")] public static extern bool PostMessageW(IntPtr h, uint m, IntPtr w, IntPtr l);
+  [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetClassNameW(IntPtr h, System.Text.StringBuilder s, int n);
+  [DllImport("dwmapi.dll")] public static extern int DwmGetWindowAttribute(IntPtr h, int a, out int v, int n);
+  // Local change: a window put in its place by name.
+  public struct RC { public int L; public int T; public int R; public int B; }
+  [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RC r);
+  [DllImport("dwmapi.dll", EntryPoint="DwmGetWindowAttribute")] public static extern int DwmFrame(IntPtr h, int a, out RC v, int n);
+  [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h, IntPtr after, int x, int y, int w, int t, uint flags);
+  [DllImport("user32.dll")] public static extern bool IsZoomed(IntPtr h);
+  [StructLayout(LayoutKind.Sequential)] public struct MI { public int cb; public RC all; public RC work; public uint flags; }
+  [DllImport("user32.dll")] public static extern IntPtr MonitorFromWindow(IntPtr h, uint f);
+  [DllImport("user32.dll")] public static extern bool GetMonitorInfoW(IntPtr m, ref MI i);
+  [DllImport("user32.dll")] public static extern IntPtr SetThreadDpiAwarenessContext(IntPtr c);
+  // Half of the screen the window is on, in real pixels whatever the scaling is.
+  public static bool Half(IntPtr h, bool right) {
+    IntPtr was = IntPtr.Zero; try { was = SetThreadDpiAwarenessContext(new IntPtr(-4)); } catch { }
+    try {
+      var i = new MI(); i.cb = Marshal.SizeOf(typeof(MI)); if (!GetMonitorInfoW(MonitorFromWindow(h, 2), ref i)) return false;
+      int w = (i.work.R - i.work.L) / 2; return PutAt(h, right ? i.work.R - w : i.work.L, i.work.T, w, i.work.B - i.work.T);
+    } finally { if (was != IntPtr.Zero) SetThreadDpiAwarenessContext(was); }
+  }
+  // The visible frame lands exactly on x, y, w, t: windows have an unseen edge around them.
+  static bool PutAt(IntPtr h, int x, int y, int w, int t) {
+    if (IsIconic(h) || IsZoomed(h)) { ShowWindow(h, 9); System.Threading.Thread.Sleep(60); }
+    SetWindowPos(h, IntPtr.Zero, x, y, w, t, 0x0014);
+    RC o, i; if (GetWindowRect(h, out o) && DwmFrame(h, 9, out i, 16) == 0) SetWindowPos(h, IntPtr.Zero, x - (i.L - o.L), y - (i.T - o.T), w + (i.L - o.L) + (o.R - i.R), t + (i.T - o.T) + (o.B - i.B), 0x0014);
+    RC e; return GetWindowRect(h, out e) && Math.Abs(e.L - x) < 40 && Math.Abs(e.T - y) < 40;
+  }
+  public struct PT { public int X; public int Y; }
+  [DllImport("user32.dll")] public static extern bool GetCursorPos(out PT p);
+  public static string ClassOf(IntPtr h) { var sb = new System.Text.StringBuilder(256); GetClassNameW(h, sb, 256); return sb.ToString(); }
+  public static uint PidOf(IntPtr h) { uint p = 0; GetWindowThreadProcessId(h, out p); return p; }
+  public static IntPtr[] OpenWindows() {
+    var list = new System.Collections.Generic.List<IntPtr>();
+    EnumWindows((h, l) => { int cloaked = 0; DwmGetWindowAttribute(h, 14, out cloaked, 4); if (IsWindowVisible(h) && cloaked == 0 && Title(h).Length > 0) list.Add(h); return true; }, IntPtr.Zero);
+    return list.ToArray();
+  }
   public static uint FgPid() { uint p = 0; GetWindowThreadProcessId(GetForegroundWindow(), out p); return p; }
   // Windows only lets a process take the foreground if it just received input.
   // A tap of Alt is that input; it is the documented way round the focus lock.
@@ -40,6 +82,8 @@ public static class NusHands {
     if (IsIconic(h)) ShowWindow(h, 9);
     keybd_event(0x12, 0, 0, UIntPtr.Zero); keybd_event(0x12, 0, 2, UIntPtr.Zero);
     SetForegroundWindow(h);
+    // Windows changes the front window a moment later: asked at once it always said no (24 Dec 2026).
+    for (int i = 0; i < 15 && GetForegroundWindow() != h; i++) System.Threading.Thread.Sleep(20);
     return GetForegroundWindow() == h;
   }
   [DllImport("user32.dll")] public static extern short GetAsyncKeyState(int vk);
@@ -61,8 +105,12 @@ public static class NusHands {
     else Send(Key(0, c, UNICODE), Key(0, c, UNICODE | KEYUP));
   }
   public static void Chord(int[] vks) {
+    bool[] was = new bool[vks.Length]; for (int i = 0; i < vks.Length; i++) was[i] = (GetAsyncKeyState(vks[i]) & 0x8000) != 0;
     foreach (int v in vks) keybd_event((byte)v, 0, 0, UIntPtr.Zero);
     for (int i = vks.Length - 1; i >= 0; i--) keybd_event((byte)vks[i], 0, 2, UIntPtr.Zero);
+    // Windows sometimes drops a key coming up (24 Dec 2026: Ctrl and Alt stayed down for two minutes).
+    // What this pressed itself is let go again until it really is up; what the person held is left alone.
+    for (int t = 0; t < 20; t++) { bool stuck = false; for (int i = 0; i < vks.Length; i++) if (!was[i] && (GetAsyncKeyState(vks[i]) & 0x8000) != 0) { stuck = true; keybd_event((byte)vks[i], 0, 2, UIntPtr.Zero); } if (!stuck) break; System.Threading.Thread.Sleep(20); }
   }
   // The mouse, for Hands: real input through SendInput, in physical screen
   // pixels (the probe's coordinates), so a click lands where the thread pointed.
@@ -441,6 +489,103 @@ function Handle($req) {
       if ($req.max) { $cap = [math]::Max(1, [math]::Min(20000, [int]$req.max)) }
       if ($got.Length -gt $cap) { $got = $got.Substring(0, $cap) }
       return @{ ok=$true; text=$got; window=$where.window; focusType=$where.focusType; refocused=$where.refocused }
+    }
+    # Local change: ops for the ready-made commands (instant.js).
+    # Asks windows to close, the way their own X does, so an unsaved file still gets its question.
+    'win.close' {
+      $self = [uint32]0; if ($req.selfPid) { $self = [uint32]$req.selfPid }
+      $shell = @('Progman','WorkerW','Shell_TrayWnd','Shell_SecondaryTrayWnd','Windows.UI.Core.CoreWindow')
+      $all = if ($req.front) { @([NusHands]::GetForegroundWindow()) } else { @([NusHands]::OpenWindows()) }
+      $titles = @($req.titles | Where-Object { $_ } | ForEach-Object { ([string]$_).ToLowerInvariant() })
+      $exe = ([string]$req.exe).ToLowerInvariant() -replace '[^a-z0-9]', ''
+      $n = 0
+      foreach ($h in $all) {
+        if ($h -eq [IntPtr]::Zero) { continue }
+        $cls = [NusHands]::ClassOf($h); $wp = [NusHands]::PidOf($h)
+        if ($shell -contains $cls -or $wp -eq $self -or $wp -eq $PID) { continue }
+        if (-not $req.front) {
+          $p = ''; try { $p = (Get-Process -Id $wp -ErrorAction Stop).ProcessName.ToLowerInvariant() -replace '[^a-z0-9]', '' } catch {}
+          $t = ([string][NusHands]::Title($h)).ToLowerInvariant().Trim()
+          $hit = ($exe.Length -ge 2 -and $p -eq $exe)
+          foreach ($want in $titles) { if ($t -eq $want -or $t.EndsWith(' - ' + $want) -or $t.EndsWith(' | ' + $want)) { $hit = $true } }
+          if ($p -eq 'explorer' -and $cls -ne 'CabinetWClass') { $hit = $false }
+          if (-not $hit) { continue }
+        }
+        [void][NusHands]::PostMessageW($h, 0x0010, [IntPtr]::Zero, [IntPtr]::Zero); $n++
+      }
+      return @{ ok=($n -gt 0); closed=$n; none=($n -eq 0) }
+    }
+    # One program's window to a half of its screen, full size, away, or to the front: the one used last.
+    'win.place' {
+      $self = [uint32]0; if ($req.selfPid) { $self = [uint32]$req.selfPid }
+      $titles = @($req.titles | Where-Object { $_ } | ForEach-Object { ([string]$_).ToLowerInvariant() })
+      $exe = ([string]$req.exe).ToLowerInvariant() -replace '[^a-z0-9]', ''; $byExe = $null; $found = $null
+      foreach ($h in @([NusHands]::OpenWindows())) {
+        $cls = [NusHands]::ClassOf($h); $wp = [NusHands]::PidOf($h)
+        if ($wp -eq $self -or $wp -eq $PID -or @('Progman','WorkerW','Shell_TrayWnd','Shell_SecondaryTrayWnd','Windows.UI.Core.CoreWindow') -contains $cls) { continue }
+        $p = ''; try { $p = (Get-Process -Id $wp -ErrorAction Stop).ProcessName.ToLowerInvariant() -replace '[^a-z0-9]', '' } catch {}
+        if ($p -eq 'explorer' -and $cls -ne 'CabinetWClass') { continue }
+        $t = ([string][NusHands]::Title($h)).ToLowerInvariant().Trim()
+        if ($exe.Length -ge 2 -and $p -eq $exe) { $found = $h; break }
+        # A web page may carry the same name as a program: a browser's window only when nothing else has it.
+        foreach ($want in $titles) { if ($t -eq $want -or $t.EndsWith(' - ' + $want) -or $t.EndsWith(' | ' + $want)) { if (-not $byExe) { $byExe = $h } } }
+      }
+      if (-not $found) { $found = $byExe }
+      if (-not $found) { return @{ ok=$false; none=$true } }
+      $do = [string]$req.do
+      if ($do -eq 'min') { [void][NusHands]::ShowWindow($found, 6); return @{ ok=[NusHands]::IsIconic($found) } }
+      if ($do -eq 'max') { [void][NusHands]::ShowWindow($found, 3); [void][NusHands]::Activate($found); return @{ ok=[NusHands]::IsZoomed($found) } }
+      if ($do -eq 'left' -or $do -eq 'right') {
+        $put = [NusHands]::Half($found, ($do -eq 'right')); [void][NusHands]::Activate($found)
+        return @{ ok=[bool]$put; hwnd=[int64]$found }
+      }
+      return @{ ok=[bool]([NusHands]::Activate($found)); hwnd=[int64]$found }
+    }
+    # A click or a few wheel notches where the pointer already is.
+    'mouse.here' {
+      $p = New-Object NusHands+PT; [void][NusHands]::GetCursorPos([ref]$p)
+      if ($req.dy) { [NusHands]::Scroll($p.X, $p.Y, [math]::Max(-20, [math]::Min(20, [int]$req.dy)), 0); return @{ ok=$true } }
+      $button = if ([string]$req.button -eq 'right') { 'right' } else { 'left' }
+      [NusHands]::Click($p.X, $p.Y, $button, [bool]$req.double)
+      return @{ ok=$true }
+    }
+    'media' { [NusHands]::Chord([int[]]@($(if ([string]$req.key -eq 'next') { 0xB0 } else { 0xB1 }))); return @{ ok=$true } }
+    # Volume to N percent: all the way down (2 a press), then up.
+    'volume' {
+      $to = [math]::Max(0, [math]::Min(100, [int]$req.to))
+      for ($i = 0; $i -lt 50; $i++) { [NusHands]::Chord([int[]]@(0xAE)) }
+      for ($i = 0; $i -lt [math]::Round($to / 2); $i++) { [NusHands]::Chord([int[]]@(0xAF)) }
+      return @{ ok=$true }
+    }
+    'brightness' {
+      try {
+        $now = [int](Get-CimInstance -Namespace root/WMI -ClassName WmiMonitorBrightness -ErrorAction Stop | Select-Object -First 1).CurrentBrightness
+        $to = if ($null -ne $req.to) { [int]$req.to } else { $now + [int]$req.by }
+        $to = [math]::Max(5, [math]::Min(100, $to))
+        $m = Get-CimInstance -Namespace root/WMI -ClassName WmiMonitorBrightnessMethods -ErrorAction Stop | Select-Object -First 1
+        [void](Invoke-CimMethod -InputObject $m -MethodName WmiSetBrightness -Arguments @{ Timeout=[uint32]1; Brightness=[byte]$to } -ErrorAction Stop)
+        return @{ ok=$true; from=$now; to=$to }
+      } catch { return @{ ok=$false; error='this screen does not allow it' } }
+    }
+    # The radio itself, no settings page. state: on or off; without one it only says how it is.
+    'bluetooth' {
+      try {
+        Add-Type -AssemblyName System.Runtime.WindowsRuntime
+        $as = ([System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1' })[0]
+        $wait = { param($op, $type) $t = $as.MakeGenericMethod($type).Invoke($null, @($op)); if (-not $t.Wait(4000)) { throw 'no answer' }; $t.Result }
+        [void][Windows.Devices.Radios.Radio,Windows.System.Devices,ContentType=WindowsRuntime]; [void][Windows.Devices.Radios.RadioAccessStatus,Windows.System.Devices,ContentType=WindowsRuntime]
+        [void](& $wait ([Windows.Devices.Radios.Radio]::RequestAccessAsync()) ([Windows.Devices.Radios.RadioAccessStatus]))
+        $r = @(& $wait ([Windows.Devices.Radios.Radio]::GetRadiosAsync()) ([System.Collections.Generic.IReadOnlyList[Windows.Devices.Radios.Radio]])) | ForEach-Object { $_ } | Where-Object { [string]$_.Kind -eq 'Bluetooth' } | Select-Object -First 1
+        if (-not $r) { return @{ ok=$false; none=$true } }
+        if ($req.state) { [void](& $wait ($r.SetStateAsync($(if ([string]$req.state -eq 'on') { 'On' } else { 'Off' }))) ([Windows.Devices.Radios.RadioAccessStatus])) }
+        $now = [string]$r.State
+        return @{ ok=(-not $req.state -or $now -eq [string]$req.state); state=$now.ToLowerInvariant() }
+      } catch { return @{ ok=$false; error=[string]$_.Exception.Message } }
+    }
+    'battery' {
+      $b = [System.Windows.Forms.SystemInformation]::PowerStatus
+      $pc = if ([string]$b.BatteryChargeStatus -match 'NoSystemBattery') { -1 } else { [int][math]::Round($b.BatteryLifePercent * 100) }
+      return @{ ok=$true; percent=$pc; charging=([string]$b.PowerLineStatus -eq 'Online') }
     }
     default { return @{ error=('unknown op ' + [string]$req.op) } }
   }

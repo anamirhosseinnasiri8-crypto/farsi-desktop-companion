@@ -1,3 +1,4 @@
+// Modified in the Farsi Desktop Companion derivative (2026). See README and LICENSE.
 // The reflex router: one utterance clause in, one decided action out.
 // Jev never generates anything. It picks an intent from a fixed registry, picks
 // an app or site from a list, and picks the first and last word of any free
@@ -6,6 +7,8 @@
 // and what goes to the thinking model instead.
 const { choice, noul } = require('./jev');
 const { soundsLike } = require('./soundslike');
+const { calculation } = require('./calc');
+const { instant, isInstant, opensNamed, placesUnknown } = require('./instant');
 const { parseFocusCommand, looseFocusCommand } = require('./focus-guard');
 
 // Every action here is reversible and local. Nothing sends, buys, deletes, or
@@ -29,6 +32,8 @@ const INTENTS = {
   mute: 'Mute or unmute the sound',
   play_pause: 'Play, pause, or resume media',
   screenshot: 'Take a screenshot of the screen',
+  scroll_down: 'Scroll the current page or window down one screen',
+  scroll_up: 'Scroll the current page or window up one screen',
   brief: 'Ask what is on my plate, my day, my priorities, or my agenda',
   run_routine: 'Run, replay, or repeat a saved routine (run my routine, do my routine, do that again)',
   remember_note: 'Save a note or reminder for later (add a note, remember that, remind me)',
@@ -56,7 +61,23 @@ const SITES = {
   linkedin: ['https://www.linkedin.com', 'LinkedIn'],
   amazon: ['https://www.amazon.com', 'Amazon'],
   netflix: ['https://www.netflix.com', 'Netflix'],
-  spotify_web: ['https://open.spotify.com', 'Spotify web player']
+  spotify_web: ['https://open.spotify.com', 'Spotify web player'],
+  // Local additions.
+  whatsapp: ['https://web.whatsapp.com', 'WhatsApp'],
+  telegram_web: ['https://web.telegram.org', 'Telegram web'],
+  translate: ['https://translate.google.com', 'Google Translate'],
+  google_maps: ['https://www.google.com/maps', 'Google Maps'],
+  google_photos: ['https://photos.google.com', 'Google Photos'],
+  google_sheets: ['https://sheets.google.com', 'Google Sheets'],
+  google_meet: ['https://meet.google.com', 'Google Meet'],
+  gemini: ['https://gemini.google.com', 'Gemini'],
+  facebook: ['https://www.facebook.com', 'Facebook'],
+  tiktok: ['https://www.tiktok.com', 'TikTok'],
+  twitch: ['https://www.twitch.tv', 'Twitch'],
+  wikipedia: ['https://www.wikipedia.org', 'Wikipedia'],
+  aparat: ['https://www.aparat.com', 'Aparat'],
+  divar: ['https://divar.ir', 'Divar'],
+  digikala: ['https://www.digikala.com', 'Digikala'],
 };
 
 const POLICY = {
@@ -83,7 +104,7 @@ const POLICY = {
 // A request for guidance after a launch ("open Word and teach me how to make a
 // table") splits too, so the launch fires and the rest reaches the guide (live
 // 2026-10-11: the whole sentence was one clause, Word opened, the ask was lost).
-const VERBS = '(?:can you |could you |please |lets |let\'s |now )*(?:open|launch|start|search|google|look up|type|write|create|make|close|switch|snap|move|take|go to|play|pause|mute|turn|add|remember|remind|what|help|show|teach|walk me|guide me|explain|how do i|how can i|how to|where is|where\'s|where are|where do i|point|maximize|minimize|keep me off|block|let me back|shrink|grow|get smaller|get bigger|go back|come back|lower|raise)';
+const VERBS = '(?:can you |could you |please |lets |let\'s |now )*(?:open|launch|start|search|google|look up|type|write|create|make|close|switch|snap|move|take|go to|play|pause|mute|turn|add|remember|remind|what|help|show|teach|walk me|guide me|explain|how do i|how can i|how to|where is|where\'s|where are|where do i|point|maximize|minimize|keep me off|block|let me back|shrink|grow|get smaller|get bigger|go back|come back|lower|raise|calculate)';
 const SPLIT = new RegExp('\\s*(?:[,.;!?]+\\s+(?=' + VERBS + '\\b)|(?:,?\\s*\\band then\\b|,?\\s*\\bthen\\b|,?\\s*\\band\\b)\\s+(?=' + VERBS + '\\b))', 'i');
 
 // keyed: the words came through the talk key or the keyboard. There, once a
@@ -91,7 +112,24 @@ const SPLIT = new RegExp('\\s*(?:[,.;!?]+\\s+(?=' + VERBS + '\\b)|(?:,?\\s*\\ban
 // cut again: a dictated sentence is full of command words ("... lets you speak
 // and type at the speed of light" was cut at "and type", and whisper's full stop
 // before "Make it count." made that a command; live 2026-11-20).
+// Local change: "copy and paste", "save, then close window": cut wherever what follows is a
+// ready-made command, whatever verb it starts with. Never inside words being typed.
+const SHORT_STEP = /^(?:(?:next|previous|new|close|reopen) tab|scroll (?:up|down)|volume (?:up|down)|mute|play|pause|maximize|minimize)$/i;
 function splitClauses(text, opts) {
+  return splitAtVerbs(text, opts).flatMap((piece) => {
+    if (isInstant(piece) || plainDictation(piece)) return [piece];
+    // From the end, one step at a time, while the last step is a ready-made command.
+    const parts = piece.split(/(\s*(?:,|\band then\b|\bthen\b|\band\b)\s*)/i);
+    // "select all and copy and next tab": every step is a known short one.
+    const steps = parts.filter((_, i) => i % 2 === 0).map((x) => x.trim()).filter(Boolean);
+    if (steps.length > 1 && steps.every((x) => isInstant(x) || SHORT_STEP.test(x))) return steps;
+    const tail = [];
+    while (parts.length > 2 && isInstant(parts[parts.length - 1])) { tail.unshift(parts.pop().trim()); parts.pop(); }
+    const front = parts.join('').trim();
+    return tail.length ? (front ? [front] : []).concat(tail) : [piece];
+  });
+}
+function splitAtVerbs(text, opts) {
   const t = String(text || '');
   if (!(opts && opts.keyed)) return t.split(SPLIT).map((s) => s.trim()).filter(Boolean);
   const re = new RegExp(SPLIT.source, 'gi');
@@ -376,6 +414,19 @@ function decide(clause, answers, { final, apps, keyed }) {
 async function route(clause, { final, apps, context, jev, log, keyed }) {
   const { ws, questions } = buildQuestions(clause, apps);
   if (!ws.length) return { clause, intent: 'none', confidence: 0, fire: false, brain: false, final: !!final, ms: 0 };
+  // A sum is worked out here, by code (calc.js). Never on a half-spoken one.
+  if (final) {
+    const c = calculation(clause);
+    if (c) return { clause, intent: 'calculate', confidence: 1, fire: true, brain: false, final: true, text: c.expr, answer: c.line, label: c.line, ms: 0, model: 'code' };
+  }
+  // A ready-made command (instant.js), word for word: no classifier, no model.
+  if (final) {
+    const k = instant(clause, apps);
+    if (k) return { clause, intent: 'instant', confidence: 1, fire: true, brain: false, final: true, text: k.id, act: k.act, label: k.label || k.id, ms: 0, model: 'code' };
+    if (placesUnknown(clause, apps)) return { clause, intent: 'none', confidence: 0, fire: false, brain: false, final: true, ms: 0, model: 'code' };
+    const app = opensNamed(clause, apps);
+    if (app) return { clause, intent: 'open_app', confidence: 1, fire: true, brain: false, final: true, app, label: app.name, targetConfidence: 1, ms: 0, model: 'code' };
+  }
   // Plain dictation through the talk key needs no classifier at all: nothing it
   // could answer changes what is typed, and the words land that much sooner.
   if (final && keyed && plainDictation(clause)) {

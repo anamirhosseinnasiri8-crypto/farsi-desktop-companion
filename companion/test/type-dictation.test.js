@@ -1,3 +1,4 @@
+// Modified in the Farsi Desktop Companion derivative (2026). See README and LICENSE.
 // "Type ..." through the talk key: the words after it are typed, whole, whatever
 // the classifier makes of them. Every sentence here was said by Pranav into
 // Notepad on 2026-11-20 (route.log), where the same ask fired on one press and
@@ -98,9 +99,10 @@ function unsureJev(calls) {
   return { ready: () => true, systemOne: async ({ state }) => { if (state.utterance !== 'hello') calls.push(state.utterance); return { answers: { intent: { choice: 'ask', confidence: 0.8 }, addressed: { noul: 0.9 } }, ms: 150, model: 'fake' }; } };
 }
 function rig() {
-  const calls = []; const ops = []; const fires = []; const brain = [];
-  const probe = { request: async (op, p) => { ops.push(op + (p && p.text ? ':' + p.text : '')); if (op === 'fg') return { hwnd: 1 }; if (op === 'apps.list') return { apps: [{ name: 'Notepad', appId: 'np' }] }; return { ok: true }; } };
-  const reflex = createReflex({ probe, shell: { openExternal: async () => {} }, jevClient: unsureJev(calls), onFire: (f) => fires.push(f), onBrain: (t) => brain.push(t), spawnFn: () => ({ unref() {} }) });
+  const calls = []; const ops = []; const fires = []; const brain = []; let front = { hwnd: 1 };
+  const probe = { request: async (op, p) => { ops.push(op + (p && p.text ? ':' + p.text : '')); if (op === 'fg') return front; if (op === 'apps.list') return { apps: [{ name: 'Notepad', appId: 'np' }] }; return { ok: true }; } };
+  const reflex = createReflex({ probe, shell: { openExternal: async () => {} }, jevClient: unsureJev(calls), onFire: (f) => fires.push(f), onBrain: (t) => brain.push(t), // Local change: an app named exactly now opens without the classifier, so its window comes up here as it does on a PC.
+    spawnFn: () => { front = { hwnd: 2, process: 'Notepad', title: 'Notepad' }; return { unref() {} }; } });
   return { reflex, calls, ops, fires, brain };
 }
 

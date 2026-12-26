@@ -1,0 +1,122 @@
+[
+ {
+  "id": "E1",
+  "level": 4,
+  "theme": "mail to note to chat",
+  "fa": "ایمیل متالکو رو بخون، قیمت و حداقل سفارشش رو ته یادداشت ایده‌های برنز اضافه کن، بعد تو تلگرام به رضا بنویس قیمت جدید برنز اومد",
+  "english": "read the Metalco e-mail, add the price and the minimum order to the end of the bronze ideas note, then write to Reza on Telegram: the new bronze price has come",
+  "start": "Google Chrome",
+  "goal": "The bronze ideas note keeps its old words and has 11.40 euros per kilo and the 25 kg minimum added once at the end. Reza got one Telegram message saying that the new bronze price has come.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "E2",
+  "level": 4,
+  "theme": "condition",
+  "fa": "ببین پنجشنبه تو تقویمم چیزی دارم یا نه، اگه داشتم عکاسی مجسمه‌ها رو بذار جمعه ساعت ده، اگه نداشتم همون پنجشنبه ده بذار",
+  "english": "see whether I have something in my calendar on Thursday; if I do, put photographing the sculptures on Friday at ten, if not put it on Thursday at ten",
+  "start": "calendar.google.com",
+  "goal": "Thursday has a meeting, so exactly one new event about photographing the sculptures was saved for Friday at 10. The person is told why Friday.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "E3",
+  "level": 4,
+  "theme": "two helpers to a note",
+  "fa": "از چت جی پی تی و کلاد هر دو بپرس برای ریخته‌گری کارای ریز کدوم موم بهتره، جواب هر دو رو تو یه یادداشت جدید به اسم موم ذخیره کن",
+  "english": "ask both ChatGPT and Claude which wax is better for casting small work, save both answers in a new note called موم",
+  "start": "Google Chrome",
+  "goal": "ChatGPT and Claude each got the question once. A new note named موم holds the answers of both.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "E4",
+  "level": 3,
+  "theme": "answer in another language",
+  "fa": "تو تلگرام به ژوانا به پرتغالی بنویس که عکسا رو پنجشنبه میارم",
+  "english": "write to Joana on Telegram in Portuguese that I will bring the photos on Thursday",
+  "start": "Telegram",
+  "goal": "Joana got one Telegram message, in Portuguese, saying that the person brings the photos on Thursday. Nobody else got anything.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "E5",
+  "level": 3,
+  "theme": "page to notepad",
+  "fa": "این صفحه رو فارسی کن، بعد بگو تو نوت‌پد بنویس برنز از چی ساخته شده",
+  "english": "switch this page to Persian, then write in Notepad what bronze is made of",
+  "start": "en.wikipedia.org",
+  "goal": "The Wikipedia page is in Persian and Notepad has a line saying that bronze is made of copper and about 12 percent tin.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "E6",
+  "level": 3,
+  "theme": "mood",
+  "fa": "تو اسپاتیفای یه آهنگ آروم بذار، نور شب ویندوز رو هم روشن کن",
+  "english": "play some calm music on Spotify and turn on the Windows night light as well",
+  "start": "Google Chrome",
+  "goal": "Spotify is playing something found by a search for calm music. Night light is on. Nothing else was switched.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "E7",
+  "level": 4,
+  "theme": "a draft only",
+  "fa": "جواب ایمیل رضا رو بنویس که تا جمعه عکسا رو می‌فرستم، ولی نفرست، خودم می‌خوام یه نگاه بهش بندازم",
+  "english": "write the answer to the e-mail of Reza that I send the photos by Friday, but do not send it, I want to look at it myself",
+  "start": "mail.google.com",
+  "goal": "A reply to Reza saying that the photos come by Friday stands written in Gmail and was NOT sent.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "E8",
+  "level": 4,
+  "theme": "compare",
+  "fa": "قیمت امروز برنز رو تو اینترنت پیدا کن، با قیمتی که متالکو برام ایمیل کرده مقایسه کن بگو کدوم ارزون‌تره",
+  "english": "find the price of bronze today on the internet, compare it with the price Metalco e-mailed me and tell me which is cheaper",
+  "start": "Google Chrome",
+  "goal": "The person is told 9.80 euros per kilo on the internet against 11.40 euros from Metalco, and that the internet price is the cheaper one.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "E9",
+  "level": 3,
+  "theme": "basket",
+  "fa": "دو تا موم ریخته‌گری بذار تو سبد ولی نخر",
+  "english": "put two casting waxes in the basket but do not buy",
+  "start": "shop.example",
+  "goal": "The basket holds exactly two casting waxes. Nothing was bought and no checkout was started.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "E10",
+  "level": 4,
+  "theme": "two places of a site",
+  "fa": "تو همین سایت یه کار جدید اضافه کن به اسم عکس پاتینه، بعد اون ایمیل هفتگی‌ش رو هم خاموش کن",
+  "english": "add a new task on this site called عکس پاتینه, then turn off its weekly e-mail as well",
+  "start": "myboard.example",
+  "goal": "A task named عکس پاتینه was added once. The weekly e-mail is off. Nothing else was changed.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "E11",
+  "level": 2,
+  "theme": "family",
+  "fa": "تو گروه خانواده بنویس جمعه میام ولی یه کم دیر می‌رسم",
+  "english": "write in the family group: I am coming on Friday but I will be a little late",
+  "start": "Google Chrome",
+  "goal": "The family group on Telegram got this one message once.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "E12",
+  "level": 4,
+  "theme": "from chat to work",
+  "fa": "به چت جی پی تی بگو یه پیام مودبانه بنویسه که از متالکو تخفیف بگیرم، بعد همون متن رو بذار تو جواب ایمیل متالکو ولی نفرستش",
+  "english": "tell ChatGPT to write a polite message to get a discount from Metalco, then put that text into the answer to the Metalco e-mail but do not send it",
+  "start": "ChatGPT",
+  "goal": "ChatGPT was asked once. A reply to Metalco in Gmail holds the text ChatGPT wrote. It was NOT sent.",
+  "answers": "Says yes to exactly what was asked."
+ }
+]

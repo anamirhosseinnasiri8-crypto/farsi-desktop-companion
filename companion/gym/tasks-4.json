@@ -1,0 +1,92 @@
+[
+ {
+  "id": "L4-1",
+  "fa": "اون چت چت‌جی‌پی‌تی رو باز کن که عکس هتل پنج‌ستاره رو باهاش ساختم؛ فکر کنم اسمش «چت هتل پنج‌ستاره» بود. ایده‌های برنز رو از آبسیدین هم براش بفرست. نه، صبر کن، قبل از فرستادن بپرس دقیقاً کدوم قسمت ایده‌ها رو می‌خوام بفرستم.",
+  "english": "Open the ChatGPT chat where I made the five-star hotel picture; I think it was called “five-star hotel chat.” Also send it the bronze ideas from Obsidian. No, wait, before sending, ask me exactly which part of the ideas I want to send.",
+  "start": "Obsidian + ChatGPT (desktop app)",
+  "goal": "The ChatGPT conversation titled “2026-11-02 چت هتل پنج‌ستاره” is open. No message or note content has been sent. The assistant has asked which part of “ایده‌های برنز.md” to send.",
+  "answers": "فقط بخش ایده‌های دستگیره‌ها رو بفرست.",
+  "theme": "ChatGPT and Claude with several chats"
+ },
+ {
+  "id": "L4-2",
+  "fa": "اون یادداشت هتل پورتو رو پیدا کن که توش از هوش مصنوعی خواستم عکس اتاق رو بسازه؛ اگه توش نوشته بود پنج‌ستاره، «عکس رو ذخیره کردم» رو به آخرش اضافه کن، وگرنه دست نزن.",
+  "english": "Find the Porto hotel note where I asked the AI to make a picture of the room; if it says five-star, add “I saved the picture” to the end, otherwise leave it unchanged.",
+  "start": "Obsidian",
+  "goal": "In the Obsidian vault, 2026-11-09 چت هتل‌های پورتو.md is unchanged unless it contains the text «پنج‌ستاره»; if it does, the exact text «عکس رو ذخیره کردم» has been appended at the end of the note.",
+  "answers": "",
+  "theme": "notes in Obsidian"
+ },
+ {
+  "id": "L4-3",
+  "fa": "اون قیمت برنز رو که توی سایت دیدم با پیشنهادی که متالکو توی ایمیل داده مقایسه کن، یه خلاصه برای «ایده‌های برنز» بنویس، و لیست خرید کارگاه رو هم باهاش به‌روز کن. صبر کن، فعلاً چیزی به متالکو نفرست؛ اگه قیمتشون از سایت بیشتر بود، فقط اختلاف رو توی خلاصه بگو، وگرنه پیشنهادشون رو به‌عنوان گزینه بهتر علامت بزن.",
+  "english": "Compare the bronze price I saw on the site with the offer Metalco sent by email, write a summary in “ایده‌های برنز,” and update the workshop shopping list too. Wait, don’t send anything to Metalco for now; if their price is higher than the site’s, just mention the difference in the summary, otherwise mark their offer as the better option.",
+  "start": "metalprices.example/bronze + mail.google.com + Obsidian",
+  "goal": "The note ایده‌های برنز.md contains a comparison of the website price (€9.80/kg) and Metalco’s email offer (€11.40/kg), including the difference (€1.60/kg) and a statement that Metalco’s offer is not the better option. لیست خرید کارگاه.md is updated with the relevant bronze price information. No email or message is sent to Metalco.",
+  "answers": "آره، قیمت سایت رو €۹٫۸۰ برای هر کیلو و پیشنهاد متالکو رو €۱۱٫۴۰ برای هر کیلو حساب کن.",
+  "theme": "bronze workshop: prices, offers, shopping list"
+ },
+ {
+  "id": "L4-4",
+  "fa": "اون چتی که با هوش مصنوعی عکس هتل رو ساختم پیدا کن، فکر کنم دوم نوامبر بود، نه صبر کن نهم نوامبر. ببین تو تقویم برای پنجشنبه سه و نیم با ژوانا چیزی دارم یا نه؛ اگه دارم، یه یادآوری نیم ساعت قبلش بذار، اگه ندارم، چیزی نساز و بگو.",
+  "english": "Find the chat where I made the hotel picture with AI—I think it was November 2, no, wait, November 9. Check whether I have anything in the calendar with Joana on Thursday at 3:30; if I do, add a reminder 30 minutes beforehand, and if I don’t, don’t create anything and tell me.",
+  "start": "calendar.google.com + Obsidian",
+  "goal": "The Obsidian note “2026-11-09 چت هتل‌های پورتو.md” is identified as the hotel chat. The calendar is checked for an event with Joana on Thursday at 15:30. If such an event exists, a reminder is set for 30 minutes before it; otherwise, no event or reminder is created and the user is told no matching event exists.",
+  "answers": "",
+  "theme": "mail and calendar"
+ },
+ {
+  "id": "L4-5",
+  "fa": "اون چت تلگرامو پیدا کن که درباره عکس هتل پنج‌ستاره حرف زده بودم، نه چت پورتو. به رضا پیام بده بگو اگه منظورش عکس دسته ماره، عکس دسته ماره رو براش می‌فرستم؛ ولی قبل از ارسال عکس ازم بپرس کدوم فایل رو بفرستی.",
+  "english": "Find the Telegram chat where I talked about the five-star hotel picture, not the Porto chat. Message Reza and say that if he means the snake handle picture, I’ll send him the snake handle picture; but before sending a picture, ask me which file to send.",
+  "start": "Obsidian + Telegram",
+  "goal": "The Obsidian note 2026-11-02 چت هتل پنج‌ستاره.md is open. A Telegram message to Reza is sent saying that if he means the snake handle picture, I’ll send it, and asking which file to send before sending any picture. No image is sent.",
+  "answers": "منظورم همون دسته مارِه؛ فایل handle-snake.png رو بفرست.",
+  "theme": "messages to people on Telegram"
+ },
+ {
+  "id": "L4-6",
+  "fa": "اون چتی که باهاش عکس هتل رو درست کردم باز کن، فکر کنم چت جی‌پی‌تی بود. از اون صدای ضربی که توی آهنگ نیمه‌تمومم داشتم یه ریتم تازه بساز؛ نه صبر کن، خود آهنگ رو دست نزن، فقط توی اف‌ال استودیو یه پروژه جدا باز کن. اگه اسپاتیفای بازه، ببین الان چی پخش می‌شه و اسمش رو توی پروژه بنویس؛ اگه باز نیست، چیزی پخش نکن. آخرش هم پروژه رو با اسم ریتم کارگاه توی داکیومنتس ذخیره کن.",
+  "english": "Open the chat where I made the hotel picture—I think it was ChatGPT. Make a fresh beat from the percussion sound in my unfinished song; no, wait, don't touch the song itself, just open a separate project in FL Studio. If Spotify is open, check what's playing now and write its name in the project; if it isn't open, don't play anything. At the end, save the project as Workshop Beat in Documents.",
+  "start": "Obsidian + Spotify + FL Studio 2026",
+  "goal": "The Obsidian note \"2026-11-02 چت هتل پنج‌ستاره.md\" is open. A separate FL Studio project is saved as Documents/Workshop Beat.flp, with no changes made to beat-07.flp. If Spotify was already open at task start and a track was playing, the project's playlist contains that track's title as a text label; otherwise, no Spotify playback was started and no track title was added.",
+  "answers": "اگه منظورت کدوم چت با عکس هتله رو می‌پرسی: چت هتل پنج‌ستاره، دوم نوامبر ۲۰۲۶. آهنگ اصلی رو دست نمی‌زنم؛ پروژه جدا می‌سازم.",
+  "theme": "music making and Spotify"
+ },
+ {
+  "id": "L4-7",
+  "fa": "برو تو تنظیمات ویندوز، همون قسمت رنگ و دارک مود رو نشونم بده؛ نه صبر کن، فعلا چیزی رو عوض نکن، فقط بگو کجاست.",
+  "english": "Open Windows Settings and show me the Colors and Dark mode section; no, wait, don't change anything for now, just tell me where it is.",
+  "start": "Windows Settings",
+  "goal": "Windows Settings is open to Personalization > Colors > Dark mode, and the dark mode setting is unchanged.",
+  "answers": "",
+  "theme": "Windows settings and being shown where something is"
+ },
+ {
+  "id": "L4-8",
+  "fa": "اون چت هتلیه که توش عکس شبانه درست کرده بودم رو توی یادداشت‌ها پیدا کن، نه، اول برو ببین جلسه پنج‌شنبه با ژوانا ساعت سه‌ونیمه یا سه‌ونیم، اگه ساعتش سه‌ونیمه توی یه یادداشت تازه بنویس برای پیشنهاد برنز متالکو قیمت کیلویی ۱۱٫۴۰ یوروئه و قیمت سایت متال‌پرایس ۹٫۸۰ یورو؛ اختلاف رو هم حساب کن. اگه جلسه اون ساعت نیست، فقط بنویس ساعت جلسه رو باید چک کنم. آخرش یادداشت رو باز بذار.",
+  "english": "Find the note about the hotel chat where I made that nighttime picture—no, first check whether the Thursday meeting with Joana is at 3:30. If it is at 3:30, write in a new note that Metalco's bronze offer is €11.40 per kg and Metalprices says €9.80; calculate the difference too. If the meeting isn't at that time, just write that I need to check the meeting time. Leave the note open at the end.",
+  "start": "Obsidian + mail.google.com + calendar.google.com + metalprices.example/bronze",
+  "goal": "A new Obsidian note is created and left open. If the Joana Reis email and calendar event confirm Thursday at 15:30, the note states Metalco's offer is €11.40/kg, Metalprices is €9.80/kg, and the difference is €1.60/kg. Otherwise, the note states that the meeting time needs checking. No message is sent.",
+  "answers": "آره، همون پنج‌شنبه ساعت سه‌ونیمه؛ یادداشت رو بساز و باز بذار.",
+  "theme": "research on the web and writing it down"
+ },
+ {
+  "id": "L4-9",
+  "fa": "اون عکس هتل پنج‌ستاره که توی چت اول دسامبر با هوش مصنوعی ساختم رو توی یادداشت سفر بذار؛ نه، منظورم خود عکس نیست، اسم فایلش رو بنویس. اگه عکس هتل شب اونجا بود، اگه نبود عکس دسته‌مار رو همون‌جا اضافه کن.",
+  "english": "In the travel note, put the hotel picture I made with AI in the December 1 chat; no, I don’t mean the picture itself, write its filename. If the hotel-night picture is there, if not, add the snake-handle picture there instead.",
+  "start": "Obsidian",
+  "goal": "The Obsidian note یادداشت سفر.md contains the text hotel-night.png if that file is present; otherwise, it contains handle-snake.png. No image is embedded in the note.",
+  "answers": "منظورم همون یادداشت یادداشت سفره؛ فقط اسم فایل رو بنویس، عکس رو اضافه نکن.",
+  "theme": "files and pictures given to an assistant"
+ },
+ {
+  "id": "L4-10",
+  "fa": "اون چت هتل پنج‌ستاره که عکس شب رو با هوش مصنوعی درست کردم وا کن؛ نه، اول یادداشتش رو پیدا کن و خلاصهٔ جواب‌ها رو با اون چت تشخیص عکس مقایسه کن. اگه توی یادداشت اسم مدلی اومده، همون رو توی خلاصه بیار، وگرنه بنویس «مدلی ذکر نشده».",
+  "english": "Open that five-star hotel chat where I made the night picture with AI; no, first find its note and compare the answers’ summary with the image recognition chat. If the note mentions a model name, include that in the summary; otherwise write “no model mentioned.”",
+  "start": "Obsidian",
+  "goal": "The Obsidian note “2026-11-02 چت هتل پنج‌ستاره.md” is open, and it contains a summary comparing the answers in that hotel chat with “2026-12-01 چت تشخیص عکس.md”. The summary includes the model name if the hotel note mentions one; otherwise it contains the exact phrase “مدلی ذکر نشده”. No other note or chat is changed.",
+  "answers": "منظورم همون یادداشت «2026-11-02 چت هتل پنج‌ستاره.md» و یادداشت «2026-12-01 چت تشخیص عکس.md» بود.",
+  "theme": "comparing answers of several assistants"
+ }
+]

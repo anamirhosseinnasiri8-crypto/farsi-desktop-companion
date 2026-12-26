@@ -1,99 +1,67 @@
-# Nūs Companion
+# Farsi Desktop Companion
 
-Ask about your screen by voice or text. The Knot points, guides and can act.
+**An experimental Persian-first voice and screen assistant for Windows.**
 
-![The first run: Nūs opens Notepad and types a hello, then the Knot says hi from the corner of the screen](https://raw.githubusercontent.com/potlakai/nus-companion/main/docs/first-run.png)
+**دستیار صوتی و تصویری فارسی برای ویندوز — در حال توسعه**
 
-The first time you start it, Nūs opens Notepad, types this, and the Knot says
-hello from the corner of your screen.
+Persian speakers remain underserved by desktop assistants combining natural voice, screen understanding and practical Windows interaction. Our goal is to make everyday computer tasks accessible through Persian speech rather than memorized English commands. This is a community adaptation, not a claim to be the first Persian assistant.
 
-The Nūs Companion is a Windows app (Electron), with a beta for Apple Silicon
-Macs. The Knot sits on your screen. Hold Ctrl+Alt (on a Mac,
-Control+Option+Space) and ask about what you see, and it answers, points at
-the right place, walks you through it step by step, or does it for you with
-Hands.
+## What is being developed
 
-## Get it
+This project builds on [Nus Companion](https://github.com/potlakai/nus-companion) by Pranav Desu. The Persian development snapshot includes:
 
-Download it from the
-[latest release](https://github.com/potlakai/nus-companion/releases/latest),
-from https://publikhq.com/nus, or from https://potlakai.github.io/nus.
+- Streaming Persian speech to a configurable Gemini Live listener and translating requests into actionable commands.
+- Fast local commands for frequent actions, application control and calculation.
+- A configurable language-model helper for more complex requests and Persian replies.
+- Experimental multi-step Windows accessibility interaction with guarded input, verification and cancellation.
+- Read-only document discovery and local experience hints.
+- Persian regression tests and simulated desktop task fixtures.
 
-**Need help setting up Nūs? Let AI walk you through it.** Copy a ready-made
-prompt into Claude, ChatGPT or another AI assistant, and it guides you one step
-at a time: [the Windows prompt](setup/windows.md) or
-[the Mac prompt](setup/macos.md). It is optional; the steps below are the
-same thing, by hand.
+## Development status
 
-### Install on Windows
+Active experimental development, **not a production release**. This snapshot derives from upstream commit `5bcabb3` and local AI-assisted Persian development. It excludes credentials, private notes, local logs, device-specific scripts and real-environment test artifacts. The original authorship and license notices are preserved.
 
-Windows 10 and 11, x64.
+The Persian-specific automated suite passed **139 of 139 tests** on the Windows development machine. This is not evidence of broad adoption or a complete security/accessibility audit. Live voice latency, dialect coverage and real application compatibility still need wider testing.
 
-1. Download
-   [`Nus-Companion-Setup.exe`](https://github.com/potlakai/nus-companion/releases/latest/download/Nus-Companion-Setup.exe)
-   (about 500 MB). Not the Portable, `.yml` or `.blockmap` files.
-2. Open it. The installer is not code-signed yet, so Windows SmartScreen may
-   say "Windows protected your PC": click **More info**, then **Run anyway**.
-3. It installs without asking anything, for your user only, and starts by
-   itself. Later, find it in the Start menu or on the desktop as
-   **Nus Companion**.
-4. Sign in with publik in the window that opens (free, no AI key needed). You
-   do not need to buy publik's plan. Back in Nūs, click **Connect your plan**:
-   it is free and starts Nūs.
+## Run from source
 
-No **Run anyway** button? Smart App Control or S mode blocks apps that are not
-signed yet; we do not ask you to turn those off. More fixes are in
-[the Windows prompt](setup/windows.md), and you can read it without an AI.
+Windows, Node.js and npm are required.
 
-### Install on a Mac (beta)
-
-Apple Silicon (M1 or newer), macOS 12 or newer. Intel Macs are not supported.
-
-1. Download
-   [`Nus-Companion-mac-arm64.dmg`](https://github.com/potlakai/nus-companion/releases/latest/download/Nus-Companion-mac-arm64.dmg)
-   (about 580 MB), open it, and drag **Nus Companion** into **Applications**.
-2. Open it from Applications. It is not signed with Apple yet, so macOS says it
-   could not verify it: click **Done**, then **System Settings**,
-   **Privacy & Security**, **Open Anyway**, and confirm.
-3. Sign in with publik in the window that opens.
-4. Allow the microphone and the screen when Nūs asks, and Accessibility the
-   first time it types for you.
-
-The Mac version does not update itself yet: download it again for a new
-version. Each new version asks for "Open Anyway" and the permissions again.
-More fixes, including "is damaged and can't be opened", are in
-[the Mac prompt](setup/macos.md).
-
-## Who answers
-
-You pick:
-- your own key (a free Gemini key, or Anthropic, OpenAI or Nvidia), or
-  Claude Code if it is installed and signed in, or
-- publik API, after Sign in with publik (from 0.1.18).
-
-When you ask, your question and a picture of your screen go to the AI you
-picked. Speech to text, text to speech and search over your own notes run on
-this computer.
-
-## What Nūs collects
-
-Anonymous usage stats (an install id, the version, which features are used,
-no content). You can turn them off in Settings.
-
-## Build from source
-
-```
+```sh
 npm install
 npm run setup:voice
 npm run setup:embed
 npm run start:companion
 ```
 
-`npm run dist:companion` builds the Windows installer. It needs the whisper.cpp
-binaries in `vendor/whisper` (from `npm run setup:voice`) and the icons in
-`build/`, which are not in this repo yet.
+Run the Persian regression tests:
 
-## Licence
+```sh
+node --test companion/test/persian-*.test.js
+```
 
-Apache-2.0 for the code in this repo. "Nūs" and the Knot are trademarks of
-Pranav Desu. Third-party parts are listed in `THIRD-PARTY.md`.
+No separate verified Persian installer has been published here. The upstream installer is not an installer for this fork; see the [original README](docs/UPSTREAM-README.md) for inherited setup requirements.
+
+## Configuration and privacy
+
+The voice path uses an external Gemini Live service, and the model helper uses a configurable OpenAI-compatible endpoint. Use your own trusted provider and credentials. Configuration variables include `NUS_FA_KEY_FILE`, `NUS_FA_MODEL`, `NUS_FA_BRAIN_URL`, `NUS_FA_BRAIN_MODEL`, and `NUS_FA_BRAIN_KEY_FILE`. The inherited default model-helper endpoint is a third-party service, not the official OpenAI API. Review the endpoint and configure a trusted provider. Never commit credentials.
+
+Depending on configuration and the task, audio, text, screen context or selected document content can be transmitted to external AI providers. The confirmation and sensitive-window guards are experimental, not a guarantee against mistakes. Do not use the assistant with sensitive documents, passwords, financial accounts or destructive operations. Review actions before granting access.
+
+## Roadmap
+
+- Improve dialect coverage, number recognition and latency.
+- Extend reproducible accessibility and consent tests.
+- Harden privacy controls, provider configuration and document boundaries.
+- Improve Persian onboarding and prepare a testable Windows release.
+- Prepare focused, independently testable upstream contributions.
+
+Feedback and reproducible issues are welcome. Please use synthetic examples rather than personal information or API keys.
+
+## فارسی
+
+هدف این پروژه کاهش فاصله میان دستیارهای هوش مصنوعی دسکتاپ و نیازهای کاربران فارسی‌زبان است، به‌خصوص ترکیب گفتار فارسی، شناخت صفحه و انجام کارهای واقعی در ویندوز. قابلیت‌ها هنوز آزمایشی‌اند و توسعه و آزمون آن‌ها ادامه دارد. نسخهٔ فعلی توسعه‌ای بر پروژهٔ متن‌باز Nus Companion است و اعتبار و مجوز سازندگان اصلی را حفظ می‌کند.
+
+## License and attribution
+
+Apache-2.0. See [LICENSE](LICENSE) and [THIRD-PARTY.md](THIRD-PARTY.md). Nus and the Knot are trademarks of their respective owner. This community adaptation is not an official Nus release.

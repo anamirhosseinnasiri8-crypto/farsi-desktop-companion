@@ -1,3 +1,4 @@
+// Modified in the Farsi Desktop Companion derivative (2026). See README and LICENSE.
 // The reflex engine: words in, actions out, at the speed of a classifier.
 // Jev (System One) decides; this file sequences. It has no Companion code in
 // it, so the same engine can sit behind the Knot, the desktop dashboard, or the
@@ -17,6 +18,7 @@ const jev = require('./jev');
 const { createRulesClient } = require('./rules');
 const PASS_FILLER = /^\s*(?:(?:alright|okay|ok|great|cool|nice|hmm+|uh+|um+|yeah|yes|no|right|so|well|hold on|one sec|wait|it's okay|its okay|never mind|nevermind|thanks|thank you)[\s.,!?]*)+$/i;
 const { route, splitClauses, typePayload, plainDictation, POLICY } = require('./router');
+const { isInstant } = require('./instant');
 const { loadCatalog } = require('./catalog');
 const { createExecutor, browserExe } = require('./executor');
 const routines = require('./routines');
@@ -88,6 +90,8 @@ function createReflex({ probe, hands, shell, log, vaultDir, notesFile, onFire, o
   // connection is ~700 ms against ~180 ms warm, and the key-press sidecar takes
   // ~3 s to start. Pay both before the person speaks: at startup and whenever
   // the mic opens.
+  let lastPress = null;
+  const REPEATABLE = new Set(['scroll_down', 'scroll_up', 'volume_up', 'volume_down', 'next_tab', 'new_tab', 'close_tab']);
   let warmedAt = 0;
   const warmJev = createWarm({ client });
   function warm() {
@@ -219,8 +223,19 @@ function createReflex({ probe, hands, shell, log, vaultDir, notesFile, onFire, o
 
   async function fire(d, heardAt) {
     const t0 = Date.now();
+    // The answer to a sum: shown and said, no window touched, so a launch before it is left to land.
+    if (d.intent === 'calculate') {
+      say('[reflex] fire calculate "' + d.answer + '" total=' + (Date.now() - heardAt) + 'ms');
+      if (onSpeak) onSpeak(d.answer);
+      return { ok: true };
+    }
+    // "Again": the last key press or scroll once more (local change).
+    if (d.intent === 'instant' && d.act && d.act.again) {
+      if (!lastPress || Date.now() - lastPress.at > 120000) { if (onSpeak) onSpeak('Nothing to repeat yet.'); return { ok: true }; }
+      d = Object.assign({}, lastPress.d, { ms: 0, final: true });
+    }
     // A launch from the clause before has to land before keys are sent at it.
-    const pressesKeys = !['open_app', 'open_site', 'web_search', 'remember_note', 'brief', 'next', 'dismiss', 'run_routine', 'focus_guard'].includes(d.intent);
+    const pressesKeys = !['open_app', 'open_site', 'web_search', 'remember_note', 'brief', 'next', 'dismiss', 'run_routine', 'focus_guard'].includes(d.intent) && !(d.intent === 'instant' && !(d.act && (d.act.keys || (d.act.hands && /^mouse/.test(d.act.hands[0])) || (d.act.hands && d.act.hands[1].front))));
     // A launch failed to land a moment ago: the window in front is not the one
     // the person is talking to, so no keys go anywhere until a launch lands.
     // (Live 2026-09-21: the new note was skipped, then the text was typed 4 s
@@ -267,6 +282,7 @@ function createReflex({ probe, hands, shell, log, vaultDir, notesFile, onFire, o
     if (d.app) { session.lastApp = d.app.name; if (isBrowser ? isBrowser(d.app.name) : browserExe(d.app.name)) { session.lastBrowser = d.app.name; session.lastBrowserAt = Date.now(); } }
     if (d.url) session.lastSite = d.url;
     session.lastAction = d.intent;
+    if (result.ok && (REPEATABLE.has(d.intent) || (d.intent === 'instant' && d.act && (d.act.keys || (d.act.hands && d.act.hands[1].by) || (d.act.hands && d.act.hands[1].dy))))) lastPress = { d, at: Date.now() };
     const total = Date.now() - heardAt;
     say('[reflex] fire ' + d.intent + ' "' + (d.label || '') + '" conf=' + d.confidence.toFixed(2) + ' jev=' + d.ms + 'ms act=' + (Date.now() - t0) + 'ms total=' + total + 'ms' + (d.final ? '' : ' EARLY') + (result.ok ? '' : ' FAILED ' + (result.refused || result.error || '')));
     if (onFire) onFire({ intent: d.intent, label: d.label || d.intent, confidence: d.confidence, jevMs: d.ms, totalMs: total, early: !d.final, ok: result.ok, refused: result.refused || null, line: result.line || '', text: d.text || '', clause: d.clause || '' });
@@ -324,7 +340,7 @@ function createReflex({ probe, hands, shell, log, vaultDir, notesFile, onFire, o
       const last = clauses[clauses.length - 1] || '';
       // A sentence being typed may end in any word ("type I love to write"):
       // its last word is text, not a verb waiting for more.
-      const m = keyed && plainDictation(last) ? null : DANGLING.exec(last);
+      const m = isInstant(last) || (keyed && plainDictation(last)) ? null : DANGLING.exec(last);
       // The verb is held; anything said before it in the same clause still runs:
       // "create a new note type" runs the new note now and keeps "type" for later.
       if (m) {
@@ -367,6 +383,7 @@ function createReflex({ probe, hands, shell, log, vaultDir, notesFile, onFire, o
   // command. A clause that opens like a request for guidance is never cut, which
   // also saves the Jev call that only existed to find that out.
   async function splitAtVerb(clause, keyed) {
+    if (isInstant(clause)) return null;
     if (GUIDE_OPEN.test(clause.trim())) return null;
     if (keyed && plainDictation(clause)) return null;   // a sentence being typed is never cut
     const ws = clause.split(/\s+/).filter(Boolean);
@@ -442,6 +459,7 @@ function createReflex({ probe, hands, shell, log, vaultDir, notesFile, onFire, o
           continue;
         }
         record(d, utt);
+        if (d.intent === 'open_app' && !last && typePayload(clauses[i + 1]) !== null) d.typesNext = true;
         const r = await fire(d, heardAt);
         if (r && r.brain) brain.push(clauses[i]); else fired++;
         if (clauseFinal) utt.done.add(i); else utt.early.set(i, d);

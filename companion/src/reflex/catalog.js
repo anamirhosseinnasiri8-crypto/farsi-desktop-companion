@@ -1,3 +1,4 @@
+// Modified in the Farsi Desktop Companion derivative (2026). See README and LICENSE.
 // The list of apps Jev may choose from. Built once at startup from the Start
 // menu (Get-StartApps through the hot probe, so Store apps like Notepad are in
 // it too). An app that is not in this list cannot be opened by voice: the
@@ -16,7 +17,8 @@ const ALIASES = [
   [/^settings$/i, 'settings, windows settings'],
   [/^calculator$/i, 'calculator'],
   [/^camera$/i, 'camera, take a photo, photo booth'],
-  [/^spotify$/i, 'spotify, music'],
+  [/^fl studio\b/i, 'fl studio, music maker, music production, beat maker'],
+  [/^spotify$/i, 'spotify, music, music player, music app'],
   [/^excel$/i, 'excel, spreadsheet'],
   [/^word$/i, 'word, microsoft word, a document'],
   [/^powerpoint$/i, 'powerpoint, slides'],
@@ -34,6 +36,37 @@ const ALIASES = [
   [/^n[uū]s$/i, 'nus, noose, the nus app, my dashboard']
 ];
 
+// A Windows shown in Persian lists its own apps under Persian names ("ماشین حساب"),
+// which no English rule can match. Their app id is the same in every language,
+// so it gives the English name back. (Local change.)
+const ENGLISH_BY_ID = [
+  [/^Microsoft\.WindowsCalculator_/i, 'Calculator'],
+  [/^Microsoft\.WindowsNotepad_/i, 'Notepad'],
+  [/^windows\.immersivecontrolpanel_/i, 'Settings'],
+  [/^Microsoft\.ScreenSketch_/i, 'Snipping Tool'],
+  [/^Microsoft\.YourPhone_/i, 'Phone Link'],
+  [/^Microsoft\.SecHealthUI_/i, 'Windows Security'],
+  [/^microsoft\.windowscommunicationsapps_.*\.mail$/i, 'Mail'],
+  [/^microsoft\.windowscommunicationsapps_.*\.calendar$/i, 'Calendar'],
+  [/^Microsoft\.WindowsTerminal_/i, 'Terminal'],
+  [/^Microsoft\.ZuneMusic_/i, 'Media Player'],
+  [/^Microsoft\.ZuneVideo_/i, 'Movies and TV'],
+  [/^Microsoft\.WindowsCamera_/i, 'Camera'],
+  [/^Microsoft\.WindowsAlarms_/i, 'Clock'],
+  [/^Microsoft\.WindowsSoundRecorder_/i, 'Sound Recorder'],
+  [/^Microsoft\.(?:OneDrive|Windows)\.?Photos_/i, 'Photos'],
+  [/^Microsoft\.Paint_/i, 'Paint'],
+  [/^Microsoft\.WindowsMaps_/i, 'Maps'],
+  [/^Microsoft\.BingWeather_/i, 'Weather'],
+  [/^Microsoft\.MicrosoftStickyNotes_/i, 'Sticky Notes'],
+];
+// Only a name with no Latin letters at all is replaced.
+function englishName(a) {
+  if (!a || /[a-z]{2}/i.test(String(a.name || '').replace(/windows/i, ''))) return a;
+  const hit = ENGLISH_BY_ID.find(([re]) => re.test(String(a.appId || '')));
+  return hit ? Object.assign({}, a, { name: hit[1], localName: a.name }) : a;
+}
+
 const JUNK = /uninstall|readme|release notes|documentation|\bhelp\b|license|website|\.url$|\bmanual\b|repair|\bsetup\b|installer|updater|crash|diagnos|telemetry|sample|debugg|\(x86\)|command prompt for|developer (command|powershell)|odbc|iscsi|component services|registry|recovery drive|steps recorder|character map|windows fax|wordpad|math input|print management|resource monitor|system (configuration|information)|event viewer|performance monitor|memory diagnostic|services$|local security|disk cleanup|defragment/i;
 
 function keyFor(name, used) {
@@ -48,7 +81,7 @@ function buildCatalog(startApps) {
   const used = new Set();
   const seen = new Set();
   const apps = [];
-  const ranked = (startApps || []).filter((a) => a && a.name && a.appId && !JUNK.test(a.name));
+  const ranked = (startApps || []).map(englishName).filter((a) => a && a.name && a.appId && !JUNK.test(a.name));
   // Aliased apps first so the cap never drops the ones people say out loud.
   ranked.sort((a, b) => Number(hasAlias(b.name)) - Number(hasAlias(a.name)));
   for (const a of ranked) {
@@ -56,7 +89,7 @@ function buildCatalog(startApps) {
     if (seen.has(lower)) continue;
     seen.add(lower);
     const alias = ALIASES.find(([re]) => re.test(a.name));
-    apps.push({ key: keyFor(a.name, used), name: a.name, appId: a.appId, describe: alias ? a.name + ' (' + alias[1] + ')' : (a.describe || a.name) });
+    apps.push({ key: keyFor(a.name, used), name: a.name, localName: a.localName, appId: a.appId, describe: alias ? a.name + ' (' + alias[1] + ')' : (a.describe || a.name) });
     if (apps.length >= MAX_APPS) break;
   }
   return apps;

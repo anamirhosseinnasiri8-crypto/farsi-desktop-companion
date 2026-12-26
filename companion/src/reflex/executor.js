@@ -1,9 +1,11 @@
+// Modified in the Farsi Desktop Companion derivative (2026). See README and LICENSE.
 // Carries out a decided action on Windows. Everything here is local and
 // reversible: launch, open a URL, press a chord, type into the focused field.
 const { spawn, execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const { looksSensitive } = require('../memory');
+const { answerFor, closeWords } = require('./instant');
 
 const VK = { CTRL: 0x11, SHIFT: 0x10, ALT: 0x12, WIN: 0x5B, TAB: 0x09, LEFT: 0x25, UP: 0x26, RIGHT: 0x27, DOWN: 0x28, N: 0x4E, T: 0x54, W: 0x57, PRTSC: 0x2C, VOL_MUTE: 0xAD, VOL_DOWN: 0xAE, VOL_UP: 0xAF, PLAY: 0xB3 };
 
@@ -151,6 +153,16 @@ function createExecutor({ probe, hands, shell, log, vaultDir, notesFile, spawnFn
     }
     switch (d.intent) {
       case 'open_app':
+        // A browser that is open already comes to the front: launching it again made one more
+        // empty window each time ("open Chrome" said three times, 24 Dec 2026). Local change.
+        if (!launchApp && /\b(?:chrome|edge|firefox|opera|brave|vivaldi)\b/i.test(d.app.name) && !/\bnew\b/i.test(d.text || d.said || '')) {
+          try { const r = await keys.request('win.activate', { name: d.app.name }, 2500); if (r && r.ok && r.hwnd) { say('[reflex] ' + d.app.name + ' was open: brought to the front'); return { ok: true, settle: () => settle(0, 1500, d.app.name), target: d.app.name }; } } catch (_) { /* not open: start it */ }
+        }
+        // Any other program that is open: its window, not a second one (four calculators stood open on 25 Dec 2026).
+        // Not when words are typed next: those get a window of their own, never the person's open text.
+        if (!launchApp && !d.typesNext && !/\b(?:new|another)\b/i.test(d.clause || '') && !/\b(?:file explorer|chrome|edge|firefox|opera|brave|vivaldi)\b/i.test(d.app.name)) {
+          try { const r = await keys.request('win.place', { selfPid: process.pid, ...closeWords(d.app), do: 'front' }, 2500); if (r && r.ok && r.hwnd) { say('[reflex] ' + d.app.name + ' was open: brought to the front'); return { ok: true, settle: () => settle(0, 1500, d.app.name), target: d.app.name }; } } catch (_) { /* then it is started */ }
+        }
         launch(d.app.appId);
         return { ok: true, settle: () => settle(beforeHwnd, 3500, d.app.name), target: d.app.name };
       case 'open_site':
@@ -171,6 +183,39 @@ function createExecutor({ probe, hands, shell, log, vaultDir, notesFile, spawnFn
         fs.mkdirSync(path.dirname(file), { recursive: true });
         fs.appendFileSync(file, '- ' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ' ' + d.text + '\n', 'utf8');
         return { ok: true, target: 'note' };
+      }
+      // A ready-made command (instant.js). Its table decides what; this only does it.
+      case 'instant': {
+        const a = d.act || {};
+        if (a.keys) {
+          for (const combo of a.keys) {
+            const r = await keys.request('keys.press', { keys: combo }, 1500);
+            if (!r || !r.ok) return { ok: false, refused: (r && r.refused) || undefined, error: (r && r.error) || 'no answer' };
+            await sleep(30);
+          }
+          return { ok: true };
+        }
+        if (a.start) {
+          const child = start(a.start[0], a.start.slice(1), { detached: true, stdio: 'ignore', windowsHide: false });
+          if (child.on) child.on('error', (e) => say('[reflex] start failed: ' + e.message));
+          child.unref();
+          return { ok: true, settle: () => settle(beforeHwnd, 2500) };
+        }
+        if (a.url) { await openUrl(a.url, d.browserApp); return { ok: true, settle: () => settle(beforeHwnd, 2500, d.browserApp) }; }
+        let r = null;
+        if (a.hands) {
+          r = await keys.request(a.hands[0], Object.assign({ selfPid: process.pid }, a.hands[1]), 5000);
+          // Not open yet: opened, and put there as soon as its window is up.
+          if (a.opens && r && r.none) { launch(a.opens.appId); for (let i = 0; i < 16 && r && r.none; i++) { await sleep(400); r = await keys.request(a.hands[0], Object.assign({ selfPid: process.pid }, a.hands[1]), 5000); } }
+          if (!r || !r.ok) return { ok: false, line: /^win\.(?:close|place)$/.test(a.hands[0]) ? 'پنجرهٔ بازی ازش پیدا نکردم.' : a.hands[0] === 'brightness' ? 'نور این صفحه از اینجا عوض نمی‌شه.' : '', error: (r && r.error) || 'nothing to do it to' };
+        }
+        return a.answer ? { ok: true, line: answerFor(a.answer, r) } : { ok: true };
+      }
+      // Page Down and Page Up are on the wider Hands key list, not the chord one.
+      case 'scroll_down':
+      case 'scroll_up': {
+        const r = await keys.request('keys.press', { keys: [d.intent === 'scroll_down' ? 0x22 : 0x21] }, 1500);
+        return { ok: Boolean(r && r.ok), refused: (r && r.refused) || undefined, error: (r && r.error) || undefined };
       }
       default:
         if (VOLUME_KEYS.has(d.intent)) {

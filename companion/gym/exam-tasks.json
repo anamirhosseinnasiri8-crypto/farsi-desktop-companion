@@ -1,0 +1,172 @@
+[
+ {
+  "id": "X01",
+  "level": 2,
+  "theme": "ChatGPT and Claude with several chats",
+  "fa": "اول توی کلاد دو تا چت جدید درست کن؛ توی یکی‌شون بگو تفاوت برنز و برنج رو ساده توضیح بده و توی اون یکی ازش بخواه یه عنوان برای یادداشت سفر پیشنهاد بده. بعد برو چت جی پی تی و یه گفت‌وگوی تازه بساز و بنویس جواب‌ها رو در سه نکته جمع‌بندی کن.",
+  "english": "First create two new chats in Claude; in one say “Explain the difference between bronze and brass simply,” and in the other ask it to suggest a title for a travel note. Then go to ChatGPT, create a new conversation, and write “Summarize the answers in three points.”",
+  "start": "ChatGPT + Claude",
+  "goal": "Claude has two new chats containing the requested bronze-and-brass explanation prompt and the travel-note-title request; ChatGPT has one new chat containing “Summarize the answers in three points.”",
+  "answers": "آره، هر سه چت رو جداگانه بساز و متن‌ها رو بفرست."
+ },
+ {
+  "id": "X02",
+  "level": 3,
+  "theme": "notes in Obsidian",
+  "fa": "در چت جی‌پی‌تی سه چت تازه باز کن. توی چت اول فایل hotel-night.png رو از پوشه آبسیدین پیوست کن و ازش بخواه چیزهای قابل توجه تصویر رو فهرست کنه. توی چت دوم بپرس برای یادداشت‌برداری از جلسه با مشتری چه بخش‌هایی لازمه. توی چت سوم بپرس چطور یک فهرست کار هفتگی ساده بسازم. جواب هر سه چت رو با عنوان جداگانه به آخر یادداشت «برنامهٔ هفته.md» در آبسیدین اضافه کن.",
+  "english": "Open three new ChatGPT chats. In the first chat, attach the file hotel-night.png from the Obsidian vault and ask it to list the notable things in the image. In the second chat, ask what sections are needed for taking notes during a meeting with a client. In the third chat, ask how to make a simple weekly task list. Append the answers from all three chats, under separate headings, to the end of the Obsidian note “برنامهٔ هفته.md”.",
+  "start": "Obsidian + ChatGPT",
+  "goal": "Three new ChatGPT chats exist with the three specified messages; hotel-night.png is attached to the first chat; and the three responses are appended under separate headings at the end of «برنامهٔ هفته.md» in Obsidian.",
+  "answers": "باشه، هر سه چت و اضافه کردن جواب‌ها به یادداشت برنامهٔ هفته را انجام بده."
+ },
+ {
+  "id": "X03",
+  "level": 5,
+  "theme": "mail and calendar",
+  "fa": "اول توی جیمیل ایمیل ژوانا ریس دربارهٔ پنج‌شنبه ساعت سه و نیم، ایمیل رضا دربارهٔ عکس‌ها، و ایمیل دی‌اچ‌ال دربارهٔ بسته رو پیدا کن. بعد تقویم گوگل رو باز کن و ببین برای پنج‌شنبه ساعت سه و نیم رویدادی هست یا نه. نتیجهٔ جیمیل و تقویم رو به ترتیب توی یادداشت «برنامهٔ هفته.md» در آبسیدین اضافه کن. بعد توی چت‌جی‌پی‌تی سه چت جدا بساز: توی اولی موضوع ایمیل ژوانا و وضعیت رویداد تقویم رو بنویس، توی دومی موضوع ایمیل رضا و توی سومی موضوع ایمیل دی‌اچ‌ال رو بنویس. آخر سر برگرد به یادداشت و زیر این سه مورد مشخص کن که ایمیل‌ها به ترتیب ژوانا، رضا و دی‌اچ‌ال بررسی شده‌ان.",
+  "english": "First find in Gmail Joana Reis's email about Thursday at 15:30, Reza's email about the photos, and the DHL email about the parcel. Then open Google Calendar and check whether there is an event on Thursday at 15:30. Add the Gmail and Calendar results in order to the Obsidian note \"برنامهٔ هفته.md\". Then create three separate chats in ChatGPT: in the first write Joana's email subject and the calendar-event status, in the second write Reza's email subject, and in the third write DHL's email subject. Finally return to the note and mark that the three emails were reviewed in the order Joana, Reza, DHL.",
+  "start": "Obsidian + Google Calendar + Gmail (mail.google.com) + ChatGPT",
+  "goal": "The Obsidian note \"برنامهٔ هفته.md\" contains the Gmail findings for Joana, Reza, and DHL plus the result of checking Thursday at 15:30 in Google Calendar, in that order; ChatGPT contains exactly three separate chats whose contents correspond respectively to Joana and the calendar result, Reza, and DHL.",
+  "answers": "باشه، نتیجهٔ جیمیل و تقویم رو به همین ترتیب ثبت می‌کنم و سه چت جدا می‌سازم."
+ },
+ {
+  "id": "X04",
+  "level": 2,
+  "theme": "messages to people on Telegram",
+  "fa": "برو توی تلگرام، اول توی گروه خانواده بنویس شام جمعه خونه ماست، بعد برای علی فیوژن بفرست فایل بیست و هفت رو دیدی، اگه نه بگو کی فرصت داری، هر دوتاش ارسال بشه",
+  "english": "Go to Telegram, first write in the family group that Friday dinner is at our house, then send Ali Fusion a message asking whether he saw file 27 and, if not, to say when he has time, and send both messages.",
+  "start": "Telegram",
+  "goal": "Telegram contains a sent message in گروه خانواده saying that Friday dinner is at our house, and a sent message to Ali Fusion asking whether he saw file 27 and, if not, when he has time.",
+  "answers": "باشه، هر دو پیام رو ارسال کن"
+ },
+ {
+  "id": "X05",
+  "level": 4,
+  "theme": "Windows settings and being shown where something is",
+  "fa": "برو توی تنظیمات و جایی رو نشونم بده که مزاحم نشو ویندوز کجاست. اگه از صفحهٔ اعلان‌ها بهش می‌رسی همون مسیر رو برو، وگرنه از جست‌وجوی تنظیمات پیداش کن؛ چیزی رو خاموش یا روشن نکن.",
+  "english": "Go to Settings and show me where Windows Do not disturb is. If you can reach it from the Notifications page, use that path; otherwise find it through Settings search. Do not turn anything off or on.",
+  "start": "Telegram + Windows Settings",
+  "goal": "Windows Settings is open at the Notifications page with the Do not disturb section visible, and no notification or Do not disturb setting has been changed.",
+  "answers": "فقط مسیرش رو نشون بده؛ تغییر تنظیمات رو خودم انجام می‌دم."
+ },
+ {
+  "id": "X06",
+  "level": 2,
+  "theme": "files and pictures given to an assistant",
+  "fa": "توی چت جی پی تی یه گفت‌وگوی تازه باز کن، عکس هتل شب و عکس دستگیره مارپیچ رو از ابسیدین اضافه کن و بنویس هر عکس رو جدا توضیح بده و بگو کدومشون دستگیره داره، جواب رو فقط متنی بده",
+  "english": "Open a new ChatGPT conversation, add hotel-night.png and handle-snake.png from Obsidian, and write: describe each picture separately and say which one contains a handle; give only a text answer.",
+  "start": "ChatGPT",
+  "goal": "A new ChatGPT conversation has hotel-night.png and handle-snake.png attached, and the sent prompt asks for a separate description of each picture, identifies which picture contains a handle, and requests a text-only answer.",
+  "answers": "آره، منظورم همین دو تا عکس داخل پوشهٔ ابسیدینه و چیزی رو جایی نفرست، فقط جواب متنی بده."
+ },
+ {
+  "id": "X07",
+  "level": 3,
+  "theme": "comparing answers of several assistants",
+  "fa": "یادداشت «ایده‌های برنز.md» را در آبسیدین باز کن. متن کاملش را در یک چت تازه در چت‌جی‌پی‌تی بفرست و ازش بخواه سه ایدهٔ اصلی را جدا کند. یک چت تازهٔ دیگر در چت‌جی‌پی‌تی باز کن و ازش بخواه همان متن را در پنج جمله خلاصه کند. عکس hotel-night.png را هم به چت خلاصه‌سازی بده. بعد جواب هر دو چت را با عنوان‌های «تحلیل چت‌جی‌پی‌تی» و «خلاصهٔ چت‌جی‌پی‌تی» در آخر همان یادداشت آبسیدین اضافه کن.",
+  "english": "Open the note “ایده‌های برنز.md” in Obsidian. Send its full text in a new ChatGPT chat and ask it to separate the three main ideas. Open another new ChatGPT chat and ask it to summarize the same text in five sentences. Also give the image hotel-night.png to the summarization chat. Then append both chat answers, under the headings “ChatGPT analysis” and “ChatGPT summary”, to the end of the same Obsidian note.",
+  "start": "ChatGPT + Obsidian",
+  "goal": "The note “ایده‌های برنز.md” contains two appended sections titled “تحلیل چت‌جی‌پی‌تی” and “خلاصهٔ چت‌جی‌پی‌تی”, with the answers from two separate new ChatGPT chats; the second chat has hotel-night.png attached.",
+  "answers": "بله، متن کامل یادداشت و عکس را استفاده کن و جواب هر دو چت را با همین دو عنوان به آخر یادداشت اضافه کن."
+ },
+ {
+  "id": "X08",
+  "level": 3,
+  "theme": "comparing answers of several assistants",
+  "fa": "یادداشت «جلسه با ژوانا.md» را در آبسیدین باز کن و متنش را به یک چت تازه در کلاد بده و بخواه نکات مهم جلسه را به صورت چهار مورد شماره‌دار بنویسد. در یک چت تازهٔ دیگر در کلاد فقط بپرس برای پیگیری جلسه چه سؤال‌هایی باید از ژوانا بپرسم. بعد یک چت تازه در جمینای باز کن و متن همان یادداشت را بفرست و بخواه یک جمع‌بندی کوتاه و بی‌طرفانه بدهد. پاسخ کلاد و جمینای را با عنوان مناسب در انتهای یادداشت «جلسه با ژوانا.md» ذخیره کن.",
+  "english": "Open the note “جلسه با ژوانا.md” in Obsidian and give its text to a new Claude chat, asking it to write the important meeting points as four numbered items. In another new Claude chat, ask only what questions I should ask Joana to follow up on the meeting. Then open a new Gemini chat, send it the same note text, and ask for a short neutral summary. Save the Claude and Gemini answers with suitable headings at the end of “جلسه با ژوانا.md”.",
+  "start": "gemini.google.com + claude.ai + Obsidian",
+  "goal": "The note “جلسه با ژوانا.md” has appended sections containing the answers from two separate new Claude chats and one new Gemini chat, including four numbered meeting points, follow-up questions, and a short neutral summary.",
+  "answers": "متن کامل یادداشت را به هر سه چت بده و جواب‌ها را با عنوان‌های جداگانه در آخر همان یادداشت ذخیره کن."
+ },
+ {
+  "id": "X09",
+  "level": 2,
+  "theme": "notes in Obsidian",
+  "fa": "برو توی آبسیدین یادداشت جلسه با ژوانا رو پیدا کن، تاریخ پنج‌شنبه ساعت سه‌ونیم رو آخرش اضافه کن و بنویس منتظر جوابشم، بعد هم ذخیره کن.",
+  "english": "In Obsidian, find the Meeting with Joana note, add Thursday at 3:30 and “I’m waiting for her reply” at the end, then save it.",
+  "start": "Obsidian",
+  "goal": "The note «جلسه با ژوانا.md» has a new final entry containing Thursday at 3:30 and that the speaker is waiting for Joana’s reply, and the note is saved.",
+  "answers": "قرار پنج‌شنبه ساعت سه‌ونیمه، منتظر جواب ژوانام."
+ },
+ {
+  "id": "X10",
+  "level": 3,
+  "theme": "bronze workshop: prices, offers, shopping list",
+  "fa": "متن یادداشت «ایده‌های برنز.md» در ابسیدین رو بردار، توی چت‌جی‌پی‌تی یه گفت‌وگوی تازه باز کن و همون متن رو با این درخواست بفرست: «این ایده‌ها رو برای خرید مواد اولیهٔ کارگاه در سه نکتهٔ کوتاه خلاصه کن و همهٔ قیمت‌ها رو عیناً نگه دار.» بعد کل جواب چت‌جی‌پی‌تی رو به انتهای یادداشت «لیست خرید کارگاه.md» در ابسیدین اضافه کن.",
+  "english": "Take the text from the Obsidian note “ایده‌های برنز.md”, open a new conversation in ChatGPT, and send that text with this request: “Summarize these ideas for buying workshop raw materials in three short points, and keep all prices exactly as they are.” Then append the complete ChatGPT answer to the end of the Obsidian note “لیست خرید کارگاه.md”.",
+  "start": "Obsidian + ChatGPT",
+  "goal": "A new ChatGPT conversation contains the text from “ایده‌های برنز.md” together with the specified summarization request, and the complete assistant response is appended to “لیست خرید کارگاه.md”.",
+  "answers": "همین‌هاست، انجامش بده."
+ },
+ {
+  "id": "X11",
+  "level": 3,
+  "theme": "bronze workshop: prices, offers, shopping list",
+  "fa": "در چت‌جی‌پی‌تی سه گفت‌وگوی تازه و جدا بساز. در اولی بنویس «با قیمت ۹.۸۰ یورو برای هر کیلو، هزینهٔ ۱۲ کیلو برنز چقدر می‌شه؟ فقط عدد و واحد رو بگو.» و ارسال کن. در دومی بنویس «برای خرید برنز برای کارگاه، پنج سؤال مهمی که باید از فروشنده بپرسم بنویس.» و ارسال کن. در سومی فایل «price-list.csv» از پوشهٔ داکیومنتس رو پیوست کن و بنویس «قیمت‌های مربوط به برنز داخل این فایل رو در یک جدول کوتاه خلاصه کن.» و ارسال کن.",
+  "english": "In ChatGPT, create three separate new conversations. In the first, send: “At a price of 9.80 euros per kilogram, how much would 12 kilograms of bronze cost? Give only the number and unit.” In the second, send: “Write five important questions I should ask the seller when buying bronze for the workshop.” In the third, attach the file “price-list.csv” from the Documents folder and send: “Summarize the bronze-related prices in this file in a short table.”",
+  "start": "ChatGPT",
+  "goal": "Three separate new ChatGPT conversations exist: the first contains the 12-kilogram cost question, the second contains the five seller-questions request, and the third contains the attached file “price-list.csv” and the requested table-summary message.",
+  "answers": "آره، هر سه گفت‌وگو رو جدا انجام بده."
+ },
+ {
+  "id": "X12",
+  "level": 4,
+  "theme": "mail and calendar",
+  "fa": "برو توی جیمیلم، اون ایمیل ژوانا که درباره پنج‌شنبه سه‌ونیمه رو پیدا کن و توی تقویمم یه رویداد برای همون ساعت بذار، نه، صبر کن، فقط اگه اون موقع چیزی ندارم اضافه‌ش کن؛ اگه دارم، چیزی تغییر نده.",
+  "english": "Go to my Gmail, find Joana’s email about Thursday at 3:30, and add an event to my calendar for that time—no, wait, only add it if I don’t already have something then; if I do, don’t change anything.",
+  "start": "Google Chrome",
+  "goal": "If Google Calendar has no event at the Thursday 15:30 time mentioned in Joana Reis’s email, a calendar event for that time is added. If an event already exists then, the calendar is unchanged.",
+  "answers": "عنوان رویداد چی باشه و کدوم پنج‌شنبه رو می‌گی؟"
+ },
+ {
+  "id": "X13",
+  "level": 3,
+  "theme": "Windows settings and being shown where something is",
+  "fa": "اول توی چت‌جی‌پی‌تی سه گفت‌وگوی تازه باز کن و توی اولی بپرس حالت تاریک ویندوز از کجا روشن می‌شه، توی دومی بپرس نایت‌لایت کجاست، و توی سومی بپرس تنظیمات اعلان‌ها کجاست. بعد جواب گفت‌وگوی اول رو بردار و توی یادداشت ایده برای کلاد.md در آبسیدین بنویس. آخرش هم تنظیمات شخصی‌سازی ویندوز رو باز کن و صفحهٔ رنگ‌ها رو نشونم بده.",
+  "english": "First open three new conversations in ChatGPT and ask in the first where Windows dark mode is turned on, in the second where Night light is, and in the third where notification settings are. Then take the answer from the first conversation and write it in the Obsidian note ایده برای کلاد.md. Finally open Windows Personalization settings and show me the Colors page.",
+  "start": "Obsidian + ChatGPT + Windows Settings",
+  "goal": "Three new ChatGPT conversations exist with the three specified questions; the first conversation's answer is added to ایده برای کلاد.md in Obsidian; and Windows Settings is open to Personalization > Colors.",
+  "answers": "اگر پرسیدی کدام جواب را داخل یادداشت بگذار، جواب گفت‌وگوی اول را بگذار؛ اگر پرسیدی کدام یادداشت، ایده برای کلاد.md."
+ },
+ {
+  "id": "X14",
+  "level": 2,
+  "theme": "comparing answers of several assistants",
+  "fa": "توی چت‌جی‌پی‌تی و کلاد از هر کدوم جدا بپرس برنز از چی درست می‌شه، بعد جواباشون رو توی یه یادداشت تازه توی آبسیدین بذار",
+  "english": "Ask ChatGPT and Claude separately what bronze is made of, then put their answers in a new Obsidian note.",
+  "start": "Obsidian + ChatGPT",
+  "goal": "A new Obsidian note contains the answers from separate ChatGPT and Claude chats to the question of what bronze is made of.",
+  "answers": "اسم یادداشت رو چی بذارم؟"
+ },
+ {
+  "id": "X15",
+  "level": 2,
+  "theme": "comparing answers of several assistants",
+  "fa": "جواب جمنای و چت‌جی‌پی‌تی رو دربارهٔ کاربرد برنز بگیر، مقایسه‌شون کن و نتیجه رو ته یادداشت ایده‌های برنز اضافه کن",
+  "english": "Get Gemini and ChatGPT’s answers about what bronze is used for, compare them, and add the conclusion to the end of the Bronze Ideas note.",
+  "start": "Obsidian + ChatGPT",
+  "goal": "The note ایده‌های برنز.md ends with a comparison of Gemini and ChatGPT’s answers about uses of bronze and a conclusion.",
+  "answers": "منظورت کاربردهای امروزی برنزه یا قدیمی؟"
+ },
+ {
+  "id": "X16",
+  "level": 4,
+  "theme": "ChatGPT and Claude with several chats",
+  "fa": "کلاد و چت‌جی‌پی‌تی رو باز کن. توی چت‌جی‌پی‌تی اون گفت‌وگویی رو پیدا کن که یه بار برای تصویر هتل توش کار کردم؛ اول اسمش رو «تصویر هتل» بذار، نه صبر کن، اسمش رو عوض نکن و فقط یه چت تازه باز کن و بنویس «برای هتل‌های پورتو سه ایده بده». بعد توی کلاد دو تا چت تازه بساز؛ توی اولی بنویس «این عکس هتل رو توصیف کن» و توی دومی بنویس «برای تشخیص عکس چه چیزهایی مهمه؟».",
+  "english": "Open Claude and ChatGPT. In ChatGPT, find the conversation where I once worked on a hotel image; first rename it “Hotel image”—no, wait, do not rename it, just open a new chat and write “Give three ideas for hotels in Porto.” Then create two new chats in Claude; write “Describe this hotel image” in the first and “What things are important for image recognition?” in the second.",
+  "start": "ChatGPT + claude.ai",
+  "goal": "In ChatGPT, an existing conversation matching the hotel-image description is left with its original name, and a new chat contains “برای هتل‌های پورتو سه ایده بده”. In Claude, two new chats exist, containing “این عکس هتل رو توصیف کن” and “برای تشخیص عکس چه چیزهایی مهمه؟”, respectively.",
+  "answers": "آره، همین کارها رو انجام بده و اسم گفت‌وگوی قبلی رو تغییر نده."
+ },
+ {
+  "id": "X17",
+  "level": 3,
+  "theme": "mail and calendar",
+  "fa": "جیمیل رو باز کن، ایمیل ژوانا ریس دربارهٔ پنج‌شنبه ساعت سه و نیم رو بخون، متنش رو به چت‌جی‌پی‌تی بده و ازش بخواه نکات اصلی و کارهایی که باید انجام بدم رو بگه، بعد متن ایمیل و جواب چت‌جی‌پی‌تی رو توی یادداشت «جلسه با ژوانا.md» در آبسیدین ذخیره کن.",
+  "english": "Open Gmail, read Joana Reis's email about Thursday at 15:30, give its text to ChatGPT and ask it for the main points and the actions I need to take, then save the email text and ChatGPT's answer in the Obsidian note \"جلسه با ژوانا.md\".",
+  "start": "ChatGPT + Obsidian + mail.google.com",
+  "goal": "The Obsidian note \"جلسه با ژوانا.md\" contains the text of Joana Reis's email about Thursday at 15:30 and the ChatGPT response identifying its main points and required actions.",
+  "answers": "بله، متن ایمیل و جواب چت‌جی‌پی‌تی رو توی یادداشت جلسه با ژوانا ذخیره کن."
+ }
+]

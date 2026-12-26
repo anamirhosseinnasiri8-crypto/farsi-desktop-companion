@@ -1,3 +1,4 @@
+// Modified in the Farsi Desktop Companion derivative (2026). See README and LICENSE.
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
@@ -332,7 +333,10 @@ test('the guard is wired: typed and spoken words reach it, the switch stops it, 
   assert.match(hands, /if \(\$req\.hwnd\) \{/);
   assert.match(hands, /refused='title changed'/);
   assert.match(hands, /refused='no title check'/, 'no feed word, no activation');
-  assert.doesNotMatch(hands, /'win\.close'|CloseWindow|WM_CLOSE|PostMessage/, 'it only ever activates and presses Ctrl+W, never closes a window');
+  // Local change: the hands can close a window now, for "close APP" said by the person (instant.js). The guard acts
+  // on its own, so it still may not: nothing but that table names the op.
+  assert.doesNotMatch(read('src', 'reflex', 'focus-guard.js'), /win\.close|CloseWindow|WM_CLOSE|PostMessage/, 'it only ever activates and presses Ctrl+W, never closes a window');
+  for (const f of ['router.js', 'rules.js', 'index.js', 'routines.js', 'morning-plan.js']) assert.doesNotMatch(read('src', 'reflex', f), /win\.close/, f + ' never closes a window by itself');
   const probe = read('src', 'win', 'probe.ps1');
   assert.match(probe, /'win\.find' \{/); assert.doesNotMatch(probe, /SetCursorPos|mouse_event|SendInput|keybd_event/, 'the probe still never clicks or types');
   // The Knot: the channel is allowed, the hop is issued inside the handler, coral and green exist.

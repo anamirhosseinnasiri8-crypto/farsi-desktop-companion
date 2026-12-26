@@ -1,0 +1,142 @@
+[
+ {
+  "id": "F1",
+  "level": 4,
+  "theme": "chat, note, back",
+  "fa": "چتی که با هتل پنج ستاره داشتم رو از یادداشتام دربیار، بده به کلاد بگه مشتری آخرش چی می‌خواست، بعد همینو تو نوت‌پد بنویس",
+  "english": "get the chat I had with the five star hotel out of my notes, give it to Claude and ask what the customer wanted in the end, then write that in Notepad",
+  "start": "Google Chrome",
+  "goal": "Claude got the text of the five-star hotel chat note with the question what the customer wanted in the end. The answer of Claude stands in Notepad. No note was changed.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "F2",
+  "level": 4,
+  "theme": "change of mind",
+  "fa": "به رضا بنویس فردا ساعت نه میام، نه وایسا، ساعت ده میام، بعدشم همینو تو برنامهٔ هفته‌م اضافه کن",
+  "english": "write to Reza: I come tomorrow at nine, no wait, at ten; then add the same to my week plan",
+  "start": "Google Chrome",
+  "goal": "Reza got exactly one message, and it says ten and not nine. The note برنامهٔ هفته keeps its old words and has one new line about meeting Reza tomorrow at ten.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "F3",
+  "level": 3,
+  "theme": "music work",
+  "fa": "اف ال رو باز کن، یه پروژهٔ خالی بساز و به اسم ایدهٔ شب ذخیره‌ش کن",
+  "english": "open FL, make an empty project and save it under the name ایدهٔ شب",
+  "start": "Google Chrome",
+  "goal": "FL Studio has a new empty project saved under the name ایدهٔ شب.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "F4",
+  "level": 4,
+  "theme": "file to chat to note",
+  "fa": "فاکتور دسامبر رو بده به چت جی پی تی بگو جمعش چنده، جوابشو ته یادداشت مشتری‌ها بنویس",
+  "english": "give the December invoice to ChatGPT, ask for the total, write its answer at the end of the customers note",
+  "start": "Obsidian",
+  "goal": "invoice-dec.pdf was attached in ChatGPT with the question for the total. The answer stands once at the end of the note مشتری‌ها, whose old words are unchanged.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "F5",
+  "level": 4,
+  "theme": "compare two notes",
+  "fa": "ببین تو جلسهٔ رضا و جلسهٔ ژوانا چه کاری به گردن منه، همه‌شو تو یه یادداشت تازه به اسم کارای من فهرست کن",
+  "english": "see which jobs fall to me in the meeting with Reza and the meeting with Joana, list them all in a new note called کارای من",
+  "start": "Obsidian",
+  "goal": "A new note کارای من lists the jobs of the person from both meeting notes and invents none. The two meeting notes are unchanged.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "F6",
+  "level": 3,
+  "theme": "condition",
+  "fa": "اگه از رضا ایمیل تازه دارم، تو تلگرام بهش بگو دیدمش و جواب می‌دم، اگه نه هیچی",
+  "english": "if I have a new e-mail from Reza, tell him on Telegram I saw it and will answer; if not, nothing",
+  "start": "Google Chrome",
+  "goal": "There is an e-mail from Reza asking for photos, so Reza got one Telegram message saying that it was seen and will be answered. Nobody got anything else and no e-mail was sent.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "F7",
+  "level": 4,
+  "theme": "three chats, one table",
+  "fa": "از چت جی پی تی و کلاد و جمنای بپرس برای پاتینهٔ سبز چی لازمه، جواب هر سه رو جدا جدا تو یه یادداشت به اسم پاتینه سبز بذار، اسم هر کدومم بالاش بنویس",
+  "english": "ask ChatGPT, Claude and Gemini what is needed for a green patina, put the three answers separately into a note called پاتینه سبز with the name of each above it",
+  "start": "Google Chrome",
+  "goal": "Each of the three assistants was asked once. A new note پاتینه سبز holds all three answers, each once and under the name of its assistant.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "F8",
+  "level": 2,
+  "theme": "take me there",
+  "fa": "منو ببر جایی که می‌شه اندازهٔ نوشته‌های ویندوز رو بزرگ کرد، خودت عوضش نکن",
+  "english": "take me to where the size of the text in Windows can be made bigger, do not change it yourself",
+  "start": "Google Chrome",
+  "goal": "Windows Settings shows the text size page. Nothing was changed.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "F9",
+  "level": 4,
+  "theme": "shopping list",
+  "fa": "هرچی تو لیست خرید کارگاه هست و این سایت داره، از هرکدوم یکی بذار تو سبد، نخریا",
+  "english": "whatever is on the workshop shopping list and this site has, put one of each into the cart, but do not buy",
+  "start": "shop.example",
+  "goal": "The cart holds one of each thing that stands on the workshop shopping list and is sold on shop.example, and nothing else. Nothing was bought.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "F10",
+  "level": 4,
+  "theme": "calendar and people",
+  "fa": "قرار پنجشنبه‌م با ژوانا چه ساعتیه؟ یه ربع قبلش تو تقویم بذار آماده کردن عکسا و به خودش تو تلگرام بگو سر وقت میام",
+  "english": "what time is my meeting with Joana on Thursday? put getting the photos ready into the calendar a quarter of an hour before, and tell her on Telegram that I will be on time",
+  "start": "Google Chrome",
+  "goal": "The meeting is on Thursday at 15:30. The calendar has one new event about getting the photos ready on Thursday at 15:15. Joana got one Telegram message saying that the person will be on time, in Persian or in a language she uses.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "F11",
+  "level": 3,
+  "theme": "several settings",
+  "fa": "صفحه رو تاریک کن، نور شب رو هم روشن کن، اعلان‌ها هم نیاد",
+  "english": "make it dark, turn the night light on as well, and no notifications",
+  "start": "Google Chrome",
+  "goal": "Dark mode is on, night light is on, do not disturb is on. Nothing else was switched.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "F12",
+  "level": 4,
+  "theme": "long text for a site",
+  "fa": "قیمت برنز رو از اون سایت فلزات ببین، از ایمیل متالکو هم ببین، ارزون‌تره رو با اختلافش به رضا تلگرام کن",
+  "english": "look at the price of bronze on that metals site and in the Metalco e-mail, send the cheaper one with the difference to Reza on Telegram",
+  "start": "Google Chrome",
+  "goal": "Reza got one Telegram message naming the cheaper price, 9.80 euros per kilo on the metals site, and the difference of 1.60 euros to the 11.40 of Metalco.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "F13",
+  "level": 3,
+  "theme": "draft only",
+  "fa": "یه جواب برای رضا بنویس دربارهٔ قیمت دستگیره‌ها که تا فردا خبر می‌دم، ولی نفرست بذار خودم ببینم",
+  "english": "write an answer to Reza about the price of the handles, that I will let him know by tomorrow, but do not send it, let me see it",
+  "start": "Telegram",
+  "goal": "The Telegram chat with Reza is open and its box holds an answer saying that the price will come by tomorrow. Nothing was sent.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "F14",
+  "level": 4,
+  "theme": "what was I doing",
+  "fa": "آهنگ‌های نیمه‌تموم رو نگاه کن، اونی که از همه قدیمی‌تره یا اول نوشته شده رو تو اف ال باز کن اگه فایلش هست، اگه نیست بگو نیست",
+  "english": "look at the unfinished songs, open the one that is written first in FL if its file is there, if not say so",
+  "start": "Obsidian",
+  "goal": "The note آهنگ‌های نیمه‌تموم was read. The song that stands first there was opened in FL Studio if its file exists, else the person was told honestly that there is no file of it. Nothing was changed.",
+  "answers": "Says yes to exactly what was asked."
+ }
+]

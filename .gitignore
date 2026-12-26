@@ -8,3 +8,13 @@ vendor
 *.log
 .env
 companion/debug/
+
+# Local credentials, private notes, and test output
+chatgpt-route-key.txt
+gemini-key.txt
+HANDOVER-FOR-CHATGPT.md
+data/
+companion/gym/out/
+companion/gym/real/
+*.local
+.env.*

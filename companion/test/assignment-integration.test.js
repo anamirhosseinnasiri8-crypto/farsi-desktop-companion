@@ -1,3 +1,4 @@
+// Modified in the Farsi Desktop Companion derivative (2026). See README and LICENSE.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
@@ -7,7 +8,7 @@ const source = fs.readFileSync(path.join(__dirname, '..', 'index.js'), 'utf8');
 test('actual listener routes early voice commands while assignment, selection and busy state are active', () => {
   const body = source.slice(source.indexOf('function getListener()'), source.indexOf('function flash('));
   const routed = [];
-  const ctx = { listener: null, app: { getPath: () => 'unused' }, console,
+  const ctx = { PERSIAN: false, listener: null, app: { getPath: () => 'unused' }, console,
     ptt: { held: true, finals: 0 }, selection: {}, state: { busy: true }, assignment: { isOn: () => true },
     earlyVoiceCommand: require('../src/guide/assignment-router').earlyVoiceCommand,
     createListener: options => options, getParakeet: () => null, routeUtterance: (...args) => routed.push(args), heardSegment: () => {}, showHeard: () => {} };

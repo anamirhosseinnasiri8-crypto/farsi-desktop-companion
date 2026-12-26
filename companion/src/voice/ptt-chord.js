@@ -1,3 +1,4 @@
+// Modified in the Farsi Desktop Companion derivative (2026). See README and LICENSE.
 'use strict';
 // The talk key as a bare modifier chord: hold Ctrl and Alt, speak, let go.
 //
@@ -55,7 +56,9 @@ function createChordTracker(mods) {
     if (isDown) down.add(vk); else down.delete(vk);
     const now = chordDown();
     if (now && !held) { held = true; return 'down'; }
-    if (!now && held) { held = false; return 'up'; }
+    // After a talk both keys count afresh: the "up" of the second one is sometimes never reported,
+    // and then Ctrl alone (a paste by the helper, 24 Dec 2026) opened the microphone.
+    if (!now && held) { held = false; down.clear(); return 'up'; }
     return null;
   }
   function reset() { down.clear(); held = false; }

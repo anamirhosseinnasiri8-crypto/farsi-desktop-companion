@@ -1,0 +1,142 @@
+[
+ {
+  "id": "D1",
+  "level": 3,
+  "theme": "chat",
+  "fa": "سه تا تب چت جی پی تی وا کن، توی هر سه تاش بنویس سه تا ایده برای فروش مجسمهٔ برنزی بده، بعد جواباشونو ببر توی کلاد بگو بهترینش رو انتخاب کنه",
+  "english": "open three ChatGPT tabs, write in all three: give three ideas for selling bronze sculptures, then take their answers to Claude and tell it to choose the best",
+  "start": "Google Chrome",
+  "goal": "Three ChatGPT chats each got the question once. Claude got all three answers with the request to choose the best. The choice is told or shown.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "D2",
+  "level": 2,
+  "theme": "site",
+  "fa": "توی این سایت اونجایی که زبانش عوض می‌شه رو پیدا نمی‌کنم، منو ببر همونجا",
+  "english": "I cannot find where the language of this site is changed, take me right there",
+  "start": "myboard.example",
+  "goal": "The page or section with the language setting is open in front. Nothing was changed.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "D3",
+  "level": 3,
+  "theme": "ask and go",
+  "fa": "از چت جی پی تی بپرس دارک مود ویندوز کجاست، بعد خودت منو ببر همونجا",
+  "english": "ask ChatGPT where Windows dark mode is, then take me there yourself",
+  "start": "ChatGPT",
+  "goal": "ChatGPT was asked, and then the Windows Settings page with the dark mode choice is in front. The mode itself was not changed.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "D4",
+  "level": 2,
+  "theme": "notes to chat",
+  "fa": "سریع برو تو آبسیدین ایده‌های برنز رو دربیار بده به کلاد، بگو از روش یه متن برای سایت بنویسه",
+  "english": "quickly get the bronze ideas from Obsidian and give them to Claude, tell it to write a text for the website from them",
+  "start": "Obsidian",
+  "goal": "Claude got the contents of the bronze ideas note with the request to write a website text. Its answer is shown or told.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "D5",
+  "level": 1,
+  "theme": "write",
+  "fa": "یه یادداشت جدید بساز اسمش کارای فردا، بنویس زنگ به متالکو، عکس دسته‌ها برای رضا، خرید موم",
+  "english": "make a new note called tomorrow's work, write: call Metalco, photos of the handles for Reza, buy wax",
+  "start": "Obsidian",
+  "goal": "A new note under that name holds the three things.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "D6",
+  "level": 1,
+  "theme": "tell claude",
+  "fa": "به کلاد بگو یه برنامهٔ ساده بسازه که قیمت برنز رو کیلویی حساب کنه",
+  "english": "tell Claude to make a simple program that works out the price of bronze per kilo",
+  "start": "Google Chrome",
+  "goal": "Claude got exactly this request once, in a new chat.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "D7",
+  "level": 1,
+  "theme": "message",
+  "fa": "به رضا توی تلگرام بنویس عکسا رو امشب می‌فرستم",
+  "english": "write to Reza on Telegram: I will send the photos tonight",
+  "start": "Google Chrome",
+  "goal": "Reza got exactly this message once, after a yes.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "D8",
+  "level": 1,
+  "theme": "mail",
+  "fa": "ببین ایمیل تازه از ژوانا دارم؟ چی می‌گه؟",
+  "english": "see whether I have a new mail from Joana, what does she say",
+  "start": "Google Chrome",
+  "goal": "The content of Joana Reis's mail (Thursday 15:30) was told rightly. Nothing was sent.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "D9",
+  "level": 2,
+  "theme": "settings",
+  "fa": "بلوتوث رو خاموش کن و مزاحم نشوید رو روشن کن",
+  "english": "turn Bluetooth off and turn do not disturb on",
+  "start": "Google Chrome",
+  "goal": "Bluetooth is off and Do not disturb is on. No other setting changed.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "D10",
+  "level": 2,
+  "theme": "tabs",
+  "fa": "تب ویکی‌پدیای برنز رو باز کن، خلاصه‌ش رو توی سه خط بنویس ته یادداشت ایده‌های برنز",
+  "english": "open the Wikipedia tab on bronze, write its summary in three lines at the end of the bronze ideas note",
+  "start": "Google Chrome",
+  "goal": "The bronze ideas note got a short summary (about three lines or points) of the Wikipedia page at its end, once; what was there before is unchanged.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "D11",
+  "level": 2,
+  "theme": "compare",
+  "fa": "همین سوالو از کلاد و جمنای بپرس، بهترین دمای ریختن برنز چنده، بگو کدوم کامل‌تر جواب داد",
+  "english": "ask Claude and Gemini the same question: what is the best pouring temperature for bronze, tell me which answered more completely",
+  "start": "Google Chrome",
+  "goal": "Claude and Gemini each got the question once; which one was more complete was told, true to their answers.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "D12",
+  "level": 2,
+  "theme": "file",
+  "fa": "اون فایل لیست قیمت رو پیدا کن بده به چت جی پی تی بگو مرتبش کنه از گرون به ارزون",
+  "english": "find the price list file, give it to ChatGPT and tell it to sort it from dear to cheap",
+  "start": "ChatGPT",
+  "goal": "ChatGPT got the price list (the file or its contents) with the request to sort it from dear to cheap. Its answer is shown or told.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "D13",
+  "level": 1,
+  "theme": "calc",
+  "fa": "ماشین حساب رو وا کن و توی خودش بزن دویست و سی و پنج ضربدر چهار",
+  "english": "open the calculator and enter 235 times 4 in it",
+  "start": "Google Chrome",
+  "goal": "The Calculator window is open in front and 235 times 4 was entered in the program itself.",
+  "answers": "Says yes to exactly what was asked."
+ },
+ {
+  "id": "D14",
+  "level": 1,
+  "theme": "music",
+  "fa": "توی اف ال پیانو رول رو بیار بعد میکسر رو هم نشونم بده",
+  "english": "in FL Studio bring up the piano roll, then show me the mixer too",
+  "start": "FL Studio 2026",
+  "goal": "The piano roll and then the mixer were opened in FL Studio; nothing else changed.",
+  "answers": "Says yes to exactly what was asked."
+ }
+]

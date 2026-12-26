@@ -1,3 +1,4 @@
+// Modified in the Farsi Desktop Companion derivative (2026). See README and LICENSE.
 // Nūs Companion: the on-screen overlay, running as a second BrowserWindow
 // inside the Nūs desktop process. Converted from the earlier standalone Companion
 // app; the desktop main owns the Electron lifecycle and passes hooks so
@@ -26,6 +27,9 @@ const { createReflex, opensLikeGuideAsk } = require('./src/reflex');
 const { createFocusGuard, parseFocusCommand, COPY: FOCUS_COPY } = require('./src/reflex/focus-guard');
 const jev = require('./src/reflex/jev');
 const { createListener, findWhisper } = require('./src/reflex/listen');
+const { createPersianListener } = require('./src/persian-ears'); // local change: hears Persian, see the file
+const { askBrain, warmUp: warmBrain, readKey: readBrainKey, keyFile: brainKeyFile } = require('./src/persian-brain'); // local change: understands what the rules could not
+const PERSIAN = process.env.NUS_FA !== '0';
 const { GuideSession } = require('./src/guide/session');
 const { createWalkthroughs } = require('./src/guide/walkthroughs');
 const { createSnapshotter } = require('./src/guide/snapshot');
@@ -158,6 +162,12 @@ const KNOT_CORNERS = new Set(['tl', 'tr', 'bl', 'br']);
 const KNOT_SPEC = require('./renderer/knot-spec.js');
 const { knotMoveCommand, selfCommands, nextKnotSize, KNOT_SCALE } = require('./src/knot-moves');
 const { splitClauses } = require('./src/reflex/router');
+const { calculation } = require('./src/reflex/calc');
+const { isInstant } = require('./src/reflex/instant');
+const { createStepsAgent } = require('./src/steps/agent');
+const { taskWords } = require('./src/persian-ears');
+const SoundNames = require('./src/sound-names');
+const { createExperience, isComplaint, isCorrection, FORGET_IT, SHOW_BOOK, forLog } = require('./src/experience');
 const ALLOWED_SYSTEM_PANES = new Set([
   'x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone',
   'x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture',
@@ -3277,7 +3287,7 @@ async function awaitNewWindow(before, ms = 8000, appName = '') {
 // Where each ask went, on this computer only (companion/route.log, same cap
 // as hands.log): the trail for "it opened Word but did nothing".
 function routeLog(m) {
-  console.log('[route]', m);
+  console.log(new Date().toTimeString().slice(0, 8), '[route]', m);
   try {
     const file = path.join(app.getPath('userData'), 'companion', 'route.log');
     let size = 0; try { size = fs.statSync(file).size; } catch (_) { size = 0; }
@@ -3355,7 +3365,8 @@ function getReflex() {
         if (f.intent === 'remember_note' && f.ok && f.text) {
           try { const r = getMemory().remember(f.clause || f.text, f.text); if (r.ok) chip = r.say; } catch (e) { console.log('[memory] remember failed:', e.message); }
         }
-        send('guide:hint', { text: chip, ms: 2600 });
+        if (f.intent === 'instant') chip = f.line || (f.ok ? f.label : 'این یکی نشد.');
+        send('guide:hint', { text: chip, ms: f.intent === 'instant' && f.line ? 6000 : 2600 });
       },
       // Jev has heard "help me ..." or a question, often while the sentence is
       // still being spoken: read the screen now so the guide starts with it.
@@ -5108,7 +5119,9 @@ const LEGACY_PTT_SHORTCUT = 'CommandOrControl+Alt+Space';
 // A hold shorter than this with nothing heard is an app shortcut on the same
 // modifiers (Ctrl+Alt+T), not an ask: it ends without a word.
 const PTT_TAP_MS = 300;
-const PTT_MAX_MS = 20000;
+// Local change: 20 s cut a long request in the middle and ran the half of it (24 Dec 2026). 75 s of
+// Persian was heard to the last word; this is only for a key that got stuck.
+const PTT_MAX_MS = 5 * 60000;
 const PTT_MIN_BYTES = Math.floor(16000 * 2 * 0.35);
 const VK_SPACE = 32;
 const ptt = { held: false, chunks: [], startedAt: 0, timer: null, accelerator: null, vk: VK_SPACE, chord: null, streaming: false, finals: 0, press: 0, lastPressAt: 0 };
@@ -5120,6 +5133,12 @@ const OPEN_MIC_MAX_MS = 180000;
 // pauses and transcribed as it arrives, so a launch can fire mid-sentence.
 let listener = null;
 function getListener() {
+  if (!listener && PERSIAN) {
+    const config = require('./src/persian-brain').stepsConfig();
+    if (config.model === 'gpt-6.2-sol' && ['low', 'medium', 'high'].includes(config.effort)) console.log('[persian] steps model gpt-6.2-sol effort ' + config.effort);
+    listener = createPersianListener({ learned: () => getBook().forEars(), names: () => { try { return SoundNames.worth(getReflex().apps).join(', ').slice(0, 2600); } catch (_) { return ''; } }, log: (m) => console.log(new Date().toTimeString().slice(0, 8), m), onFinal: joinFinal, onMiss: (why) => why === 'numbers' ? flash('عددها رو هر بار یه جور شنیدم. یه بار دیگه، شمرده بگو.', 8000) : (why && getBook().mistake({ kind: 'شنیدن جواب نداد', what: why }), 0) || flash(/ region$/.test(why) ? 'گوگل تشخیص صدا رو برای این منطقه در دسترس نمی‌دونه.' : / credential$/.test(why) ? 'گوگل کلید تشخیص صدا رو قبول نکرد.' : /403/.test(why) ? 'گوگل درخواست تشخیص صدا رو رد کرد (۴۰۳). علت دقیق مشخص نیست.' : why ? 'اینترنت یا VPN یه لحظه قطع شد و حرفت نرسید. یه بار دیگه بگو.' : 'درست نشنیدم. یه بار دیگه بگو.', why ? 8000 : 4000) });
+    app.on('before-quit', () => { try { listener.close(); } catch (_) { /* best effort */ } });
+  }
   if (!listener) {
     listener = createListener({
       userData: app.getPath('userData'),
@@ -5252,7 +5271,7 @@ const MAC_NO_SPEECH = 'Talking is not set up on this Mac. Click me and type your
 const MAC_MIC_OFF = 'I cannot hear you: the microphone is off for Nus Companion. Turn it on in System Settings, Privacy & Security, Microphone, then press the keys again. You can still click me and type.';
 const MAC_MIC_ON = 'Thanks. Now hold Control, Option and Space, say your question, and let go to send.';
 const MAC_STT_FAILED = 'I could not turn that into words on this Mac. Click me and type your question.';
-const PTT_MISSED = IS_MAC ? 'I did not catch that. Hold the keys, speak, then let go.' : 'I did not catch that. Hold the key and speak.';
+const PTT_MISSED = PERSIAN ? 'چیزی نشنیدم. کلید رو نگه دار، حرف بزن، بعد ول کن.' : IS_MAC ? 'I did not catch that. Hold the keys, speak, then let go.' : 'I did not catch that. Hold the key and speak.';
 function macSpeechReady() {
   try { return createSTT(store.getSettings()).available || getListener().available; } catch (_) { return false; }
 }
@@ -5367,6 +5386,7 @@ function pttStart() {
     ptt.lastPressAt = at;
   } catch (_) { /* whisper answers */ }
   if (ptt.streaming) getListener().reset();
+  if (PERSIAN) warmBrain();   // the line to the brain is open by the time the words are
   send('ptt:state', { held: true });
   send('guide:state', { state: 'listening', task: 'guide' });
   if (probeReady() && !OPEN_MIC && !ptt.chord) {
@@ -5422,6 +5442,12 @@ async function pttStop(reason) {
   }
   const pcm = Buffer.concat(ptt.chunks);
   ptt.chunks = [];
+  // Local change: not a sound, not even the noise of a room: the microphone is muted in Windows.
+  if (PERSIAN && pcm.length > 24000 && rms16(pcm) < 2) {
+    if (ptt.streaming) { ptt.streaming = false; try { getListener().reset(); } catch (_) { /* nothing was heard */ } }
+    routeLog('the microphone gives pure silence (' + Math.round(pcm.length / 32) + 'ms): muted');
+    flash('میکروفونت بسته‌ست و هیچ صدایی نمیاد. دکمهٔ میکروفون روی کیبورد رو بزن (معمولاً F4)، یا از تنظیمات صدای ویندوز بازش کن.', 9000); restoreKnotState(); return;
+  }
   send('guide:state', { state: 'transcribing', task: 'guide' });
   if (ptt.streaming) {
     // Everything before the last pause has been heard and acted on already,
@@ -6403,14 +6429,210 @@ function noteAiReady() {
   Promise.resolve(hooks.tourAi()).then((a) => { hooks.onAiReady(a && a.publik ? 'publik' : a && a.key ? 'key' : a && a.cli ? 'claude_code' : 'none'); }).catch(() => {});
 }
 
+// Local change: the helper behind the Persian build (src/persian-brain.js), asked
+// only when nothing here could act on the words. A newer press drops its answer.
+let brainTurn = 0;
+const BRAIN_MAY_NOT = /\b(?:press|click)\b/i;   // only the person's own words press Enter or click
+async function askPersianBrain(text, source, heardAt) {
+  const turn = ++brainTurn;
+  const heard = source === 'typed' ? text : getListener().heard();
+  if (!readBrainKey()) { routeLog('helper: no key in ' + brainKeyFile()); flash('این یکی رو متوجه نشدم. برای فهمیدنش کلید ChatGPT لازمه.', 6000); restoreKnotState(); return; }
+  flash('یه لحظه…', 15000);
+  const r = getReflex();
+  const a = await askBrain({ heard, english: text, apps: r.apps || [], after: steps && steps.recent() ? steps.last() : null });
+  if (turn !== brainTurn) { routeLog('helper: a newer ask came first'); return; }
+  if (a.error) { routeLog('helper: ' + a.error + ' after ' + (a.ms || 0) + 'ms'); flash(a.error === 'no credit' ? 'اعتبار ChatGPT (AISubs) تموم شده. دستورهای ساده هنوز کار می‌کنن.' : a.error === 'bad key' ? 'کلید ChatGPT قبول نشد.' : 'مغز کمکی جواب نداد. یه بار دیگه بگو.', 5000); restoreKnotState(); return; }
+  routeLog('helper (' + a.model + ', ' + a.ms + 'ms): "' + heard.slice(0, 80) + '" -> "' + a.command + '"');
+  if (a.task) { await runSteps(text, source, heard); return; }
+  let did = false;
+  if (a.command && !BRAIN_MAY_NOT.test(a.command)) {
+    const rm = parseReminder(a.command);
+    if (rm) { handleReminder(rm, source); restoreKnotState(); return; }
+    reflexTurn = { source, heardAt };
+    try { const out = await r.handle(a.command, { final: true, heardAt, uttId: 'helper' + turn, keyed: true }); did = Boolean(out && out.fired); } catch (e) { console.log('[reflex] ' + e.message); }
+    reflexTurn = null;
+    if (!did) { routeLog('helper: nothing here does "' + a.command + '"'); getBook().mistake({ kind: 'بلد نبودم', heard, what: a.command }); }
+    else { getBook().learnMeaning(heard, a.command); lastSaid = { heard, did: a.command, at: Date.now() }; }
+  }
+  flash(did || !a.command ? a.say || 'انجام شد.' : 'فهمیدم چی می‌خوای، ولی این کار رو هنوز بلد نیستم.', did ? 4000 : 12000);
+  restoreKnotState();
+}
+
+// Local change: any ask of several steps, in any app or site (src/steps/agent.js). It reads the
+// names of buttons and texts from Windows, never a picture, and asks the person's own ChatGPT
+// route what to do next. Esc, or "stop", ends it; so does a newer ask.
+let steps = null, stepsAnswer = null, stepsRules = null;
+// Local change: the experience book (src/experience.js). `lastSaid` is the last thing understood
+// by the quick layer or the helper, for "no, I meant ...".
+let book = null, lastSaid = null;
+function getBook() { if (!book) book = createExperience({ dir: process.env.NUS_FA_BOOK_DIR || path.join(__dirname, '..'), log: routeLog }); return book; }
+const QUICK_FIX = /^(?:no[,.\s]+)*(?:(?:that'?s |it was )?wrong[,.\s]+)?(?:i (?:meant|said|wanted)|what i meant was)\s+(?:to )?(.+?)[.!]*$/i;
+// What the person meant instead: from the words alone when they hold a whole ready-made command
+// or the name of an app, else the helper works it out. -> true when it was a correction.
+async function correctLast(text, source, heardAt) {
+  const heard = source === 'typed' ? String(text || '') : getListener().heard() || '';
+  if (!isCorrection(heard) || !lastSaid || Date.now() - lastSaid.at > 3 * 60000) return false;
+  const was = lastSaid; lastSaid = null;
+  getBook().mistake({ kind: 'اشتباه فهمیدم', heard: was.heard, what: was.did + ' / ' + heard });
+  const tries = []; const m = QUICK_FIX.exec(String(text || '').trim()); const plain = (m ? m[1] : String(text || '')).trim();
+  if (/^open /i.test(was.did) && !/^(?:open|close|new|next|search|type|scroll|volume)\b/i.test(plain)) tries.push('open ' + plain); tries.push(plain);
+  let command = ''; for (const t of tries) if (t && t.toLowerCase() !== was.did.toLowerCase() && t.length < 80 && await allQuick(t)) { command = t; break; }
+  let say = '';
+  if (!command) {
+    if (!readBrainKey()) { flash('فهمیدم اشتباه کردم. دستورش رو کامل بگو تا انجامش بدم.', 6000); restoreKnotState(); return true; }
+    flash('یه لحظه…', 15000);
+    const a = await askBrain({ heard, english: text, before: was, apps: getReflex().apps || [] });
+    if (a.task) { await runSteps(text, source, was.heard + ' (' + heard + ')'); return true; }
+    if (a.error || !a.command || BRAIN_MAY_NOT.test(a.command) || !(await allQuick(a.command))) { flash(a.say || 'نفهمیدم منظورت چی بود. یه جور دیگه بگو.', 7000); restoreKnotState(); return true; }
+    command = a.command; say = a.say;
+  }
+  let did = false; reflexTurn = { source, heardAt };
+  try { const out = await getReflex().handle(command, { final: true, heardAt, uttId: 'fix' + Date.now(), keyed: true }); did = Boolean(out && (out.fired || out.handled)); } catch (e) { console.log('[reflex] ' + e.message); }
+  reflexTurn = null;
+  const kept = did && getBook().learnMeaning(was.heard, command, { told: true });
+  routeLog('correction: "' + was.heard.slice(0, 80) + '" -> "' + command + '"' + (kept ? ', learned' : ''));
+  flash((say || (did ? 'باشه، درستش کردم.' : 'این کار رو بلد نیستم.')) + (kept ? ' یاد گرفتم. 📝' : ''), 5000);
+  if (did) lastSaid = { heard: was.heard, did: command, at: Date.now() };
+  restoreKnotState(); return true;
+}
+// "What have you learned", "don't learn that".
+function bookWords(text, source) {
+  const heard = source === 'typed' ? String(text || '') : getListener().heard() || '';
+  if (FORGET_IT.test(heard)) { const x = getBook().forgetLast(); flash(x ? 'باشه، فراموشش کردم.' : 'چیز تازه‌ای نبود که فراموش کنم.', 4000); restoreKnotState(); return true; }
+  if (SHOW_BOOK.test(heard)) {
+    const n = getBook().all().length; if (n) shell.openPath(getBook().file);
+    flash(n ? 'تا حالا ' + n.toLocaleString('fa-IR') + ' چیز یاد گرفتم. دفترچه رو باز کردم.' : 'هنوز چیزی یاد نگرفتم.', 5000); restoreKnotState(); return true;
+  }
+  return false;
+}
+const STOP_STEPS = /^\s*(?:stop|cancel|never ?mind|enough|leave it|وایسا|ایست|بسه|وی?لش کن|بی ?خیال|کنسل|نگه دار|لغو)(?:[\s.!،]+(?:it|that|now|please|دیگه))*[\s.!]*$/i;
+function getSteps() {
+  if (steps) return steps;
+  const { createSidecar } = require('./src/steps/sidecar'); const files = require('./src/steps/files'); const { thinkLive } = require('./src/persian-brain');
+  const side = createSidecar({ log: routeLog });
+  app.on('before-quit', () => side.close());
+  steps = createStepsAgent({
+    side, files, book: getBook(), apps: () => getReflex().apps || [], log: routeLog,
+    think: thinkLive, quick: require('./src/persian-brain').think,
+    // A note opens in Obsidian when it is in a vault, anything else in its own program.
+    openFile: (f) => (/\.(?:md|markdown)$/i.test(f) && files.inVault(f) ? shell.openExternal('obsidian://open?path=' + encodeURIComponent(f)) : shell.openPath(f)),
+    openApp: async (a) => { require('child_process').spawn('explorer.exe', ['shell:AppsFolder\\' + a.appId], { detached: true, stdio: 'ignore' }).unref(); },
+    openUrl: (u) => shell.openExternal(u),
+    ignore: () => BrowserWindow.getAllWindows().map((w) => { try { return w.getNativeWindowHandle().readInt32LE(0); } catch (_) { return 0; } }),
+    show: (t) => flash(t, 60000),
+    ask: (q) => new Promise((done) => { const t = setTimeout(() => { stepsAnswer = null; done(null); }, 90000); stepsAnswer = (a) => { clearTimeout(t); stepsAnswer = null; done(a); }; flash(q + ' (Ctrl+Alt رو بگیر و جواب بده)', 90000); }),
+  });
+  return steps;
+}
+// Words said while it works: the answer to its question, a stop, or a new ask that takes its place.
+const NEVER_MIND = /^\s*(?:نه[،, ]+)?(?:وی?ل(?:ش)? کن|بی ?خیال(?:ش)?|هیچی|فراموشش? کن|مهم نیست)(?:[\s،.!]+(?:دیگه|ولش|هیچی|بابا))*[\s.!]*$/;
+async function stepsHear(text, source) {
+  if (PERSIAN && (!steps || !steps.active()) && !(agent && (agent.active() || agent.asking())) && !(guide && guide.active()) && (/^\s*never ?mind[\s.!]*$/i.test(String(text || '')) || NEVER_MIND.test(source === 'typed' ? String(text || '') : getListener().heard() || ''))) { flash('باشه.', 1500); restoreKnotState(); return true; }
+  if (!steps || !steps.active()) return false;
+  const heard = source === 'typed' ? String(text || '') : getListener().heard() || String(text || '');
+  if (STOP_STEPS.test(text) || STOP_STEPS.test(heard)) { steps.stop('said'); if (stepsAnswer) stepsAnswer(null); return true; }
+  if (stepsAnswer) { stepsAnswer(/^\s*(?:yes|no)\b/i.test(text) ? text.trim().split(/[\s,.!]/)[0] : heard); return true; }
+  // "Why didn't you answer them?" once ended the task it was about (25 Dec 2026). What is no ready-made command may belong to it.
+  if (PERSIAN && !openMicSource(source) && !(await allQuick(text))) {
+    flash('شنیدم، یه لحظه…', 8000);
+    const is = await steps.hears(heard, String(text || ''));
+    if (is === 'same') { flash('باشه، حواسم بهش هست.', 4000); return true; }
+    // It had just ended: the next one starts knowing it.
+    if (is === 'over' && steps.recent()) { await runSteps(text, source); return true; }
+  }
+  steps.stop('newer'); return false;
+}
+// Two parts or more, and one of them is nothing the quick layer does by itself.
+async function wantsSteps(text, source) {
+  if (openMicSource(source) || (guide && guide.active()) || parseReminder(text) || !readBrainKey()) return false;
+  return splitClauses(text, { keyed: true }).length > 1 && !(await allQuick(text));
+}
+async function allQuick(text) {
+  const parts = splitClauses(text, { keyed: true });
+  const apps = getReflex().apps || []; const { route, SITES } = require('./src/reflex/router');
+  if (!stepsRules) stepsRules = require('./src/reflex/rules').createRulesClient({ apps: () => getReflex().apps || [], sites: Object.keys(SITES) });
+  for (const c of parts) { try { if (!(await route(c, { final: true, keyed: true, apps, jev: stepsRules })).fire) return false; } catch (_) { return false; } }
+  return true;
+}
+// The border between the ready-made commands and the brain. Ready-made: the whole sentence is one
+// (or a few) of them. Anything that looks inside an app, or a long sentence that came back as a
+// short command (so something was dropped on the way), goes to the brain whole.
+const INSIDE = /^(?:search|look|find)\b.*\b(?:in|inside|within|on)\s+(?:my\s+)?(?:obsidian|chat ?gpt|claude|notion|telegram|whatsapp|gmail|outlook|files?|notes?|documents|downloads|the (?:chat|page|folder|app)s?)\b/i;
+const { NEW_CHAT } = require('./src/steps/agent'); const { chatApp } = require('./src/steps/guard');
+function beyondQuick(text, heard) {
+  const e = String(text || '').trim(), h = String(heard || '').trim();
+  if (INSIDE.test(e)) return true;
+  // Writing into a chat with somebody: it has to be the right chat, and nothing of the person's own may
+  // go out with it. "Open Claude and type X and press enter" went into whatever stood there (24 Dec 2026).
+  const lead = e.split(/\b(?:type|write)\b/i)[0]; if (lead !== e && chatApp(lead)) return true;
+  if (NEW_CHAT.test(h) && !NEW_CHAT.test(e)) return true;
+  const n = h.split(/\s+/).length, m = e.split(/\s+/).length;
+  return n >= 14 && m < n * 0.35 && !/\b(?:type|calculate|remind)\b/i.test(e);
+}
+// "Open Google Broom": no such thing here, but one installed program sounds like it (src/sound-names.js).
+async function soundsLike(text, heard) {
+  const m = /^(open|close|bring up|switch to) ([^,]+)$/i.exec(String(text || '').trim()); if (!m || / and /i.test(text) || await allQuick(text)) return text;
+  const fa = String(heard || '').replace(/\s*(?:رو|را|و)?\s*(?:وا|باز|اجرا|ببند|بیار|روشن).*$/, '');
+  const hit = [m[2], fa].map((x) => SoundNames.closest(x, getReflex().apps)).filter((x) => x && x.clear).sort((x, y) => y.score - x.score)[0]; if (!hit) return text;
+  routeLog('sounds like: "' + m[2].slice(0, 50) + '" -> ' + hit.app.name + ' (' + hit.score.toFixed(2) + ')'); return m[1] + ' ' + hit.app.name;
+}
+async function runSteps(text, source, said, complaint) {
+  lastSaid = null;   // a correction of a task goes to the task's own memory
+  if (!readBrainKey()) { routeLog('steps: no key in ' + brainKeyFile()); flash('این کار چند قدمه و کلید ChatGPT لازم داره.', 7000); restoreKnotState(); return; }
+  const heard = said || (source === 'typed' ? text : getListener().heard()) || text;
+  routeLog('steps: starts "' + forLog(heard) + '"');
+  flash('باشه، شروع کردم… (Esc = توقف)', 60000);
+  if (source === 'typed' && win && !win.isDestroyed() && win.isFocused()) { try { win.blur(); } catch (_) {} }
+  const e = await getSteps().start({ heard, english: text, complaint: Boolean(complaint) });
+  routeLog('steps: ended ' + (e.stopped || (e.ok ? 'ok' : 'not done')) + ' after ' + e.turns + ' turns, ' + e.ms + 'ms');
+  if (e.stopped === 'newer') return;
+  flash((e.say || 'تموم شد.') + (e.learned ? ' (یاد گرفتم 📝)' : '') + (e.show ? '\n' + e.show : ''), Math.min(30000, 6000 + ((e.say || '') + (e.show || '')).length * 60));
+  restoreKnotState();
+}
+
+// Local change: a sentence made only of ready-made commands (src/reflex/instant.js) runs at once.
+async function readyMade(text, source, heardAt, uttId) {
+  if ((agent && (agent.active() || agent.asking())) || (guide && guide.active())) return false;
+  if (!splitClauses(text, { keyed: true }).every(c => isInstant(c) || calculation(c))) return false;
+  const engine = getReflex();
+  if (!engine.enabled()) return false;
+  if (source === 'typed' && win && !win.isDestroyed() && win.isFocused()) { try { win.blur(); } catch (_) {} }
+  let out = null;
+  reflexTurn = { source, heardAt };
+  try { out = await engine.handle(text, { final: true, heardAt, uttId, keyed: !openMicSource(source) }); } catch (e) { console.log('[reflex] ' + e.message); }
+  reflexTurn = null;
+  if (!out || !out.handled || out.brainText) return false;
+  routeLog('ready-made: "' + forLog(text) + '"');
+  restoreKnotState();
+  return true;
+}
+
 async function routeUtterance(text, source, heard, uttId, assignmentAlreadyChecked) {
   const heardAt = heard || Date.now();
+  brainTurn++; let learnedNow = false;   // a sentence from the experience book: its command is known
+  if (await stepsHear(text, source)) return;
+  if (PERSIAN && !openMicSource(source) && !(guide && guide.active()) && !(agent && (agent.active() || agent.asking())) && !(tour && tour.hear)) {
+    if (bookWords(text, source) || await correctLast(text, source, heardAt)) return;
+    const heardNow = source === 'typed' ? String(text || '') : getListener().heard() || '';
+    // "You did it wrong", said about a task: the task is looked at again and put right.
+    if (!lastSaid && steps && steps.recent() && (isComplaint(heardNow) || isCorrection(heardNow))) { await runSteps(text, source, null, true); return; }
+    const known = getBook().meaning(heardNow);
+    if (known && await allQuick(known)) { routeLog('experience: "' + heardNow.slice(0, 80) + '" -> "' + known + '"'); text = known; learnedNow = true; }
+    if (!learnedNow) text = await soundsLike(text, heardNow);
+    if (heardNow) lastSaid = { heard: heardNow, did: String(text || ''), at: Date.now() };
+  }
   if (tour && tour.hear && String(text || '').trim()) { tourHeard(text, source); return; }
   // The Knot's own line heard back is nobody's ask. With a card up, words answer the card.
   if (source !== 'typed' && heardBack(text) && !(agent && agent.asking())) { routeLog('heard back, nothing: "' + String(text).slice(0, 40) + '"'); restoreKnotState(); return; }
   // While Hands runs, its words are a card answer, a stop or a wait; nothing
   // else may act on the screen under it. A task of several steps goes to
   // Hands whole, before the reflex layer can fire its first clause alone.
+  // Local change: every step of it is a ready-made command, so nothing below needs to read it.
+  // Said as a task, or in words no ready-made command covers: all of it goes to the steps, uncut.
+  if (PERSIAN && !learnedNow && source !== 'typed' && !openMicSource(source) && !(guide && guide.active()) && !parseReminder(text) && (beyondQuick(text, getListener().heard()) || getListener().isTask() && (taskWords(getListener().heard()) || !(await allQuick(text))))) { await runSteps(text, source); return; }
+  if (PERSIAN && !learnedNow && source === 'typed' && (beyondQuick(text, text) || taskWords(text))) { await runSteps(text, source); return; }
+  if (PERSIAN && await readyMade(text, source, heardAt, uttId)) return;
+  if (PERSIAN && await wantsSteps(text, source)) { await runSteps(text, source); return; }
   // "Hello Nūs": a hello back, in its voice. In front of an ask, it is just dropped.
   { const g = greeting(text); if (g) { if (!g.rest) { sayHello(source, heardAt); return; } routeLog('greeting dropped, rest "' + g.rest.slice(0, 80) + '"'); text = g.rest; } }
   if (!(agent && agent.active()) && tellIntercept(text, false)) { restoreKnotState(); return; }
@@ -6469,6 +6691,8 @@ async function routeUtterance(text, source, heard, uttId, assignmentAlreadyCheck
   if (await findOnScreen(text, source, heardAt)) return;
   // Asks with their own path (rewrite the selection) skip the reflex layer,
   // whose "write ..." rule would type the words out instead.
+  // Local change: with no model of its own connected, Nus cannot read a page or rewrite: the helper says so in Persian.
+  if (PERSIAN && !parseReminder(text) && !parseRecallAsk(text) && ownPath(text) && !createLLM(store.getSettings()).ready) { if (readBrainKey() && !openMicSource(source)) await runSteps(text, source); else await askPersianBrain(text, source, heardAt); return; }
   if (ownPath(text)) { routeUtteranceSlow(text, source, heardAt); return; }
   if (routeProjectAsk(text, source, heardAt)) return;
   if (handsClaims(text)) { routeUtteranceSlow(text, source, heardAt); return; }
@@ -6506,12 +6730,13 @@ async function routeUtterance(text, source, heard, uttId, assignmentAlreadyCheck
       // blocked command): say so instead of silence (live 2026-11-04 06:42:03Z,
       // "reflex: fired 0" and no message at all). Words held for what comes
       // next, an answer to an offer, and the open room mic stay quiet.
-      if (!out.fired && !out.down && !out.held && !out.offer && !openMicSource(source)) flash(NOT_CAUGHT_LINE, 3500);
+      if (!out.fired && !out.down && !out.held && !out.offer && !openMicSource(source)) { if (PERSIAN) { await askPersianBrain(text, source, heardAt); return; } flash(NOT_CAUGHT_LINE, 3500); }
       restoreKnotState();
       return;
     }
     if (out && out.brainText) text = out.brainText;
   }
+  if (PERSIAN && !(guide && guide.active()) && !handsOn() && !openMicSource(source)) { await askPersianBrain(text, source, heardAt); return; }
   routeUtteranceSlow(text, source, heardAt);
 }
 
@@ -6947,6 +7172,8 @@ function registerPttShortcut() {
       ptt.accelerator = wanted;
       ptt.vk = 0;
       console.log('[ptt] chord ' + wanted + ' (held modifiers, watched by the probe)' + sttNote + (dict.tracker ? '; dictation on Ctrl+Win (' + dictWhy() + ')' : ''));
+      // Local change: the ears' connection is opened now, not at the first press.
+      if (PERSIAN) setTimeout(() => { try { const l = getListener(); if (l.warm) l.warm(); warmBrain(); } catch (_) { /* the first press opens it */ } }, 2500);
       return;
     }
     if (process.platform === 'win32' && !SMOKE_RUN && (!probe || (!probe.status().lastError && !probe.status().restarts))) {
@@ -7412,7 +7639,7 @@ function initCompanion(providedHooks = {}) {
   // Parakeet is the default speech engine: fetch it in the background a little
   // after start. Whisper answers until it is in. Skipped when the person turned
   // it off in Settings (speechModel 'whisper') or NUS_PARAKEET=0.
-  { const t = setTimeout(() => { getParakeet().autoInstall().catch(() => {}); }, PARAKEET_AUTO_INSTALL_MS); if (t.unref) t.unref(); }
+  if (!PERSIAN) { const t = setTimeout(() => { getParakeet().autoInstall().catch(() => {}); }, PARAKEET_AUTO_INSTALL_MS); if (t.unref) t.unref(); }
   if (settings.companionEnabled !== false) {
     createOverlayWindow();
     registerShortcuts();

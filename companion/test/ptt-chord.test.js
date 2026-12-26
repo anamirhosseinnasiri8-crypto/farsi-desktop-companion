@@ -1,3 +1,4 @@
+// Modified in the Farsi Desktop Companion derivative (2026). See README and LICENSE.
 'use strict';
 // The bare Ctrl+Alt talk key (2026-11-02): the chord tracker, the probe's part,
 // and the Companion's wiring.
@@ -118,4 +119,8 @@ test('the Companion makes Ctrl+Alt the default, keeps the old chord as a choice,
   assert.match(set, /modifierChord\(next\)/, 'Settings accepts a modifier-only chord');
   const defaults = read('src', 'store.js');
   assert.match(defaults, /ptt: 'Control\+Alt'/);
+});
+test('a key whose release was never reported does not turn the other into the talk key', () => {
+  const t = createChordTracker('Control+Alt'); assert.equal(t.onKey(162, true), null); assert.equal(t.onKey(164, true), 'down'); assert.equal(t.onKey(162, false), 'up');
+  assert.equal(t.onKey(162, true), null);
 });

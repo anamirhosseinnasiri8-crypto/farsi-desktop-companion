@@ -1,0 +1,92 @@
+[
+ {
+  "id": "L3-1",
+  "fa": "واش کن «ایده‌های برنز.md» رو توی آبسیدین، متنش رو بردار و توی یه چت جدید چت‌جی‌پی‌تی بفرست و ازش بخواه سه ایدهٔ عملی برای فروش بهتر دستگیرهٔ برنزی بده. جوابش رو کپی کن و آخر همون یادداشت بچسبون. بعد توی کلاد دو چت جدید باز کن: توی اولی بنویس «برای کارگاه کوچیک من یه برنامهٔ محتوایی یک‌هفته‌ای برای اینستاگرام دربارهٔ برنز بنویس» و توی دومی بنویس «این متن رو به انگلیسی روان برای مشتری خارجی ترجمه کن: قیمت فعلی برنز کیلویی ۹.۸۰ یورو است». فایل price-list.csv رو هم به یه چت جدید چت‌جی‌پی‌تی بده و ازش بخواه گرون‌ترین و ارزون‌ترین مورد رو مشخص کن.",
+  "english": "Open \"ایده‌های برنز.md\" in Obsidian, copy its text into a new ChatGPT chat and ask for three practical ideas to sell bronze handles better. Copy the answer and paste it at the end of the same note. Then open two new chats in Claude: in the first write \"Write a one-week Instagram content plan for my small workshop about bronze\" and in the second write \"Translate this into fluent English for a foreign customer: The current bronze price is 9.80 euros per kilogram.\" Also give the file price-list.csv to a new ChatGPT chat and ask it to identify the most expensive and cheapest item.",
+  "start": "Claude + ChatGPT + Obsidian",
+  "goal": "The Obsidian note \"ایده‌های برنز.md\" contains its original text followed by a ChatGPT response with three practical bronze-handle sales ideas; Claude has two separate new chats containing the two specified messages; and a separate new ChatGPT chat has price-list.csv uploaded with a request to identify the most expensive and cheapest item.",
+  "answers": "اگه دربارهٔ متن یا فایل پرسیدی، متن یادداشت رو می‌فرستم و فایل price-list.csv رو هم آپلود می‌کنم؛ جواب‌ها رو همون‌طور که گرفتم وارد یادداشت می‌کنم.",
+  "theme": "ChatGPT and Claude with several chats"
+ },
+ {
+  "id": "L3-2",
+  "fa": "یادداشت جلسه با رضا رو از آبسیدین کپی کن توی چت‌جی‌پی‌تی و ازش بخواه یه متن کوتاه برای فرستادن عکس‌های دستگیره برنزی آماده کنه. جوابش رو آخر یادداشت «جلسه با رضا» اضافه کن.",
+  "english": "Copy the meeting note with Reza from Obsidian into ChatGPT and ask it to draft a short message for sending the bronze handle photos. Add its answer to the end of the “جلسه با رضا” note.",
+  "start": "ChatGPT (desktop app) + Obsidian",
+  "goal": "The full contents of “جلسه با رضا.md” were sent in a ChatGPT conversation with a request to draft a short message for sending the bronze handle photos, and the assistant’s reply was appended to the end of “جلسه با رضا.md”.",
+  "answers": "آره، همون یادداشت رو بفرست و جواب رو آخرش اضافه کن.",
+  "theme": "notes in Obsidian"
+ },
+ {
+  "id": "L3-3",
+  "fa": "قیمت ۹.۸۰ یورو برای هر کیلو برنز رو توی metalprices.example/bronze چک کن، بعد توی ChatGPT بنویس که ایمیل Metalco قیمت ۱۱.۴۰ یورو برای هر کیلو داده و ازش بخواه اختلاف قیمت رو حساب کنه و یه یادداشت کوتاه برای خرید کارگاه آماده کنه. قیمت‌های آنلاین و ایمیل رو توی جوابش جدا از هم مشخص کن. جواب رو توی ایده‌های برنز.md ذخیره کن.",
+  "english": "Check the bronze price of €9.80 per kilogram on metalprices.example/bronze, then tell ChatGPT that the Metalco email offers €11.40 per kilogram and ask it to calculate the price difference and prepare a short workshop-purchasing note. Have it distinguish the online and email prices in its answer. Save the answer in ایده‌های برنز.md.",
+  "start": "Obsidian + ChatGPT (desktop app) + https://metalprices.example/bronze + https://mail.google.com",
+  "goal": "The note ایده‌های برنز.md contains a short purchasing note with the online bronze price €9.80/kg, the Metalco email price €11.40/kg, and the calculated difference €1.60/kg, clearly labeling the two sources.",
+  "answers": "آره، اختلاف قیمت رو هم حساب کن و هر دو منبع رو جدا بنویس.",
+  "theme": "bronze workshop: prices, offers, shopping list"
+ },
+ {
+  "id": "L3-4",
+  "fa": "ایمیل ژوانا رو تو جیمیل پیدا کن، جواب بده پنجشنبه ساعت سه و نیم می‌تونم بیام، بعد یه رویداد تو تقویم گوگل برای پنجشنبه ساعت سه و نیم به اسم جلسه با ژوانا بساز. آخرش تو چت‌جی‌پی‌تی بنویس که جلسه ثبت شد و ایمیل رو جواب دادم.",
+  "english": "Find Joana's email in Gmail, reply that I can come Thursday at 3:30, then create a Google Calendar event for Thursday at 3:30 titled Meeting with Joana. Finally, tell ChatGPT that the meeting is on the calendar and I replied to the email.",
+  "start": "mail.google.com + calendar.google.com + ChatGPT (desktop app)",
+  "goal": "The email from Joana Reis about Thursday 15:30 has a sent reply saying the user can come. Google Calendar has an event titled “Meeting with Joana” on Thursday at 15:30. ChatGPT contains a message saying the meeting was added to the calendar and the email was answered.",
+  "answers": "",
+  "theme": "mail and calendar"
+ },
+ {
+  "id": "L3-5",
+  "fa": "توی چت‌جی‌پی‌تی از روی یادداشت «ایده‌های برنز» سه پیشنهاد کوتاه برای بهتر کردن دستهٔ ماری‌شکل بده و جواب رو به آخر «یادداشت سفر» توی آبزیدین اضافه کن. بعد به رضا بنویس مدل جدید دسته آمادهٔ عکس گرفتن شده، به ژوانا بگو پنج‌شنبه ساعت سه و نیم برای تماس اوکی‌ام، و به گروه خانواده هم بنویس امشب دیرتر می‌رسم. آخرش فایل snake-handle-v2.art رو برای رضا توی تلگرام بفرست.",
+  "english": "In ChatGPT, give three brief suggestions for improving the bronze snake handle based on the note “Bronze Ideas,” and append the answer to the end of “Travel Notes” in Obsidian. Then message Reza that the new handle is ready to photograph, tell Joana that Thursday at 3:30 works for a call, and message the family group that I will arrive later tonight. Finally, send the file snake-handle-v2.art to Reza on Telegram.",
+  "start": "Telegram + ChatGPT + Obsidian",
+  "goal": "ChatGPT contains a request based on the full content of ایده‌های برنز.md and returns exactly three brief suggestions; those suggestions are appended to the end of یادداشت سفر.md. Telegram contains three new outgoing messages: to Reza saying the new handle is ready to photograph, to Joana confirming Thursday at 15:30 for a call, and to گروه خانواده saying the user will arrive later tonight. The file snake-handle-v2.art is sent to Reza in Telegram.",
+  "answers": "آره، انجامش بده؛ اگه دربارهٔ زمان تماس یا متن پیام‌ها سؤال شد، همون پنج‌شنبه ساعت سه و نیم و همین متن‌های کوتاه رو بفرست.",
+  "theme": "messages to people on Telegram"
+ },
+ {
+  "id": "L3-6",
+  "fa": "آهنگ‌های نیمه‌تموم رو توی ابسیدین باز کن، از توش اسم بیت ۰۷ رو بردار، توی چت‌جی‌پی‌تی یه چت تازه باز کن و ازش بخواه برای ادامه دادن بیت یه برنامه مرحله‌به‌مرحله بده. بعدش بیت ۰۷ رو هم به همون چت بده و برنامه رو توی یه چت تازه توی کلاد بررسی کن.",
+  "english": "Open آهنگ‌های نیمه‌تموم.md in Obsidian, take the name of beat 07 from it, start a new chat in ChatGPT and ask it for a step-by-step plan to continue the beat. Then give beat 07 to the same chat and have Claude review the plan in a new chat.",
+  "start": "FL Studio 2026 + Obsidian",
+  "goal": "A new ChatGPT conversation contains a request for a step-by-step plan to continue beat 07 and the file beat-07.flp attached. A new conversation at claude.ai contains a request to review that plan. The original file remains unchanged.",
+  "answers": "اسمش بیت ۰۷ هست؛ بررسی کلاد هم فقط برنامه رو بازبینی کنه و خود فایل رو تغییر نده.",
+  "theme": "music making and Spotify"
+ },
+ {
+  "id": "L3-7",
+  "fa": "تو تنظیمات ویندوز تم رنگ رو بذار روی دارک، بعد به چت‌جی‌پی‌تی بگو این گزینه تو ویندوز کجاست و جوابش رو توی «ایده‌های برنز.md» یادداشت کن.",
+  "english": "Set the color theme to Dark in Windows Settings, then ask ChatGPT where this option is in Windows and note its answer in \"ایده‌های برنز.md\".",
+  "start": "Obsidian + ChatGPT (desktop app) + Windows Settings (Personalization/Colors/Dark mode)",
+  "goal": "Windows Settings dark mode is enabled. ChatGPT has been asked where the Windows theme setting is. The assistant's answer is appended to the Obsidian note ایده‌های برنز.md.",
+  "answers": "دارک مود رو گذاشتم؛ بپرس گزینهٔ تم کجاست و جواب رو توی ایده‌های برنز یادداشت کن.",
+  "theme": "Windows settings and being shown where something is"
+ },
+ {
+  "id": "L3-8",
+  "fa": "قیمت امروز برنز رو توی گوگل سرچ کن، قیمت Metalprices رو هم با قیمت پیشنهاد Metalco توی ایمیل مقایسه کن، بعد یه خلاصه کوتاه از اختلافشون توی یادداشت ایده‌های برنز بنویس.",
+  "english": "Search Google for today's bronze price, compare the Metalprices price with the Metalco offer in email, then write a short summary of the difference in the Bronze Ideas note.",
+  "start": "Obsidian + Google Chrome",
+  "goal": "The Obsidian note ایده‌های برنز.md contains a short summary comparing Metalprices' bronze price of 9.80 €/kg with Metalco's email offer of 11.40 €/kg, including the 1.60 €/kg difference.",
+  "answers": "",
+  "theme": "research on the web and writing it down"
+ },
+ {
+  "id": "L3-9",
+  "fa": "فایل price-list.csv رو توی ChatGPT باز کن و ازش یه خلاصه برای رضا بگیر، بعد خلاصه رو توی یادداشت جلسه با رضا ذخیره کن.",
+  "english": "Open price-list.csv in ChatGPT and get a summary for Reza, then save the summary in the meeting with Reza note.",
+  "start": "ChatGPT (desktop app) + price-list.csv",
+  "goal": "ChatGPT has summarized the contents of price-list.csv for Reza, and the summary is appended to جلسه با رضا.md in Obsidian.",
+  "answers": "برای رضا؛ خلاصه رو آخر یادداشت جلسه با رضا بذار.",
+  "theme": "files and pictures given to an assistant"
+ },
+ {
+  "id": "L3-10",
+  "fa": "فایل price-list.csv رو توی کروم باز کن و از چت‌جی‌پی‌تی و کلاد جدا جدا بپرس قیمت برنز توی فایل رو با قیمت metalprices.example مقایسه کنن و اختلاف هر کیلو رو بگن؛ بعد جواب هر دو رو توی ایده‌های برنز.md اضافه کن.",
+  "english": "Open price-list.csv in Chrome and separately ask ChatGPT and Claude to compare the bronze price in the file with the price on metalprices.example and state the difference per kilogram; then add both answers to ایده‌های برنز.md.",
+  "start": "Obsidian + Google Chrome",
+  "goal": "Chrome has price-list.csv open and two separate assistant chats exist: one in chatgpt.com and one in claude.ai. Each chat contains the requested comparison and its answer states the per-kilogram difference. Obsidian note ایده‌های برنز.md contains both assistant answers, clearly labeled ChatGPT and Claude.",
+  "answers": "قیمت هر کیلو توی فایل چنده؟",
+  "theme": "comparing answers of several assistants"
+ }
+]
