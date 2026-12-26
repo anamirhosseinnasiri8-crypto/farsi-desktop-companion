@@ -58,6 +58,8 @@ Depending on configuration and the task, audio, text, screen context or selected
 
 Feedback and reproducible issues are welcome. Please use synthetic examples rather than personal information or API keys.
 
+**Persian beta-test guide / راهنمای آزمایش فارسی:** [docs/BETA-TESTING.fa.md](docs/BETA-TESTING.fa.md) — prerequisites, safe manual scenarios, reproducible issue reporting, and an unfinished release-readiness checklist.
+
 ## فارسی
 
 هدف این پروژه کاهش فاصله میان دستیارهای هوش مصنوعی دسکتاپ و نیازهای کاربران فارسی‌زبان است، به‌خصوص ترکیب گفتار فارسی، شناخت صفحه و انجام کارهای واقعی در ویندوز. قابلیت‌ها هنوز آزمایشی‌اند و توسعه و آزمون آن‌ها ادامه دارد. نسخهٔ فعلی توسعه‌ای بر پروژهٔ متن‌باز Nus Companion است و اعتبار و مجوز سازندگان اصلی را حفظ می‌کند.
