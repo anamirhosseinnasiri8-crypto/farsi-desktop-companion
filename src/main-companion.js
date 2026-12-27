@@ -19,9 +19,13 @@ function dataDirFromArgv(argv = process.argv) {
   // installer's restart does not pass our environment on). scripts/update-test.
   return testBuild.dataDir || null;
 }
-app.setName('Nus Companion');
+// Keep this fork's local Electron profile and Windows identity separate.
+// This does not change the inherited provider gate or updater.
+const FARSI_APP_NAME = 'Farsi Desktop Companion';
+const FARSI_APP_ID = 'org.farsidesktopcompanion.beta';
+app.setName(FARSI_APP_NAME);
 const dir = dataDirFromArgv();
-app.setPath('userData', dir ? path.resolve(dir) : path.join(app.getPath('appData'), 'Nus Companion'));
+app.setPath('userData', dir ? path.resolve(dir) : path.join(app.getPath('appData'), FARSI_APP_NAME));
 if (!app.requestSingleInstanceLock()) { app.quit(); return; }
 // The lag recorder (companion/src/lag): off in a normal install; on in a dev run, with NUS_LAG=1, or
 // with a lag-on.txt in the profile. It wraps IPC and timers, so it goes in before anything registers.
@@ -288,7 +292,7 @@ function adoptLegacyAnthropicKey() {
 }
 // Start with Windows: a login item that runs this exe with --autostart, under one fixed name
 // (src/autostart.js). Only a packaged build registers one; a dev run would register electron.exe.
-const autostart = createAutostart({ app, log: m => console.log(m) });
+const autostart = createAutostart({ app, entryName: FARSI_APP_ID, log: m => console.log(m) });
 function applyAutostart(on) { autostart.apply(on); }
 // 0.1.35, the paywall's "Use my own key" (companion/index.js publikOwnKey). publik answers while
 // the stored choice is "publik", whatever keys are saved, so a person who pasted a key after the
@@ -834,7 +838,7 @@ app.whenReady().then(async () => {
   else if (!SMOKE) autostart.cleanup();
   // Windows ties notifications to this id (the build's appId). (stats.boot now runs at the top,
   // before the sign-in gate.)
-  if (process.platform === 'win32') { try { app.setAppUserModelId('com.nus.companion'); } catch (_) { /* notifications only */ } }
+  if (process.platform === 'win32') { try { app.setAppUserModelId(FARSI_APP_ID); } catch (_) { /* notifications only */ } }
   // A signed-in computer whose link missed (offline at sign-in, or stats
   // turned back on) tries again once, 20 s in. Signed out: nothing at all.
   if (!SMOKE && getAccount().status().signedIn) setTimeout(() => getLink().ensure().then(() => getEntitlement().refresh()).then(() => send('home:account', accountState())).catch(() => {}), 20000).unref();

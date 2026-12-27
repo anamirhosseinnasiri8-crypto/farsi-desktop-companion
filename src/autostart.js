@@ -22,12 +22,14 @@ function legacyEntry(appName) { return 'electron.app.' + String(appName || ''); 
 /**
  * @param {object} o
  * @param {object} o.app              Electron's app (isPackaged, getName, setLoginItemSettings)
+ * @param {string} [o.entryName]      registry entry ID, defaults to the upstream app ID
  * @param {string} [o.platform]
  * @param {string} [o.execPath]
  * @param {(m: string) => void} [o.log]
  */
 function createAutostart(o) {
   const app = o.app;
+  const entryName = o.entryName || ENTRY;
   const platform = o.platform || process.platform;
   const execPath = o.execPath || process.execPath;
   const log = o.log || (() => {});
@@ -41,7 +43,7 @@ function createAutostart(o) {
   }
   function apply(on) {
     if (!live()) return false;
-    try { set(ENTRY, on); } catch (e) { log('[autostart] ' + e.message); return false; }
+    try { set(entryName, on); } catch (e) { log('[autostart] ' + e.message); return false; }
     cleanup();
     return true;
   }
