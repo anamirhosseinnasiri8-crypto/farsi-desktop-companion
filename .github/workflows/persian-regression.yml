@@ -5,7 +5,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main]
+    branches: [main, 'beta-*']
   workflow_dispatch:
 
 permissions:
@@ -24,3 +24,5 @@ jobs:
           node-version: '22'
       - name: Run Persian regression tests
         run: node scripts/test-persian.cjs
+      - name: Check Windows startup identity and profile isolation
+        run: node --test src/autostart.test.js
