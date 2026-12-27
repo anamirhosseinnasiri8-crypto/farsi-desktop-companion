@@ -34,10 +34,10 @@ npm run setup:embed
 npm run start:companion
 ```
 
-Run the Persian regression tests:
+Run the Persian regression tests from the repository root (the runner discovers test files and returns a nonzero exit code on failure):
 
 ```sh
-node --test companion/test/persian-*.test.js
+node scripts/test-persian.cjs
 ```
 
 No separate verified Persian installer has been published here. The upstream installer is not an installer for this fork; see the [original README](docs/UPSTREAM-README.md) for inherited setup requirements.
@@ -59,6 +59,8 @@ Depending on configuration and the task, audio, text, screen context or selected
 Feedback and reproducible issues are welcome. Please use synthetic examples rather than personal information or API keys.
 
 **Persian beta-test guide / راهنمای آزمایش فارسی:** [docs/BETA-TESTING.fa.md](docs/BETA-TESTING.fa.md) — prerequisites, safe manual scenarios, reproducible issue reporting, and an unfinished release-readiness checklist.
+
+**Windows beta release readiness / آمادگی انتشار ویندوز:** [docs/WINDOWS-BETA-RELEASE.fa.md](docs/WINDOWS-BETA-RELEASE.fa.md) — known blockers and a read-only preflight. No verified installer is available yet.
 
 ## فارسی
 
