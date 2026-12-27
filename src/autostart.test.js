@@ -92,3 +92,33 @@ test('the Companion installer carries src/autostart.js', () => {
   const config = fs.readFileSync(path.join(__dirname, '..', 'electron-builder.companion.config.js'), 'utf8');
   assert.match(config, /'src\/autostart\.js'/);
 });
+
+
+test('Farsi beta start-with-Windows does not alter upstream login items', () => {
+  const upstreamLegacy = legacyEntry('Nus Companion');
+  const farsiName = 'Farsi Desktop Companion';
+  const farsiId = 'org.farsidesktopcompanion.beta';
+  const farsiLegacy = legacyEntry(farsiName);
+  const f = fakeApp({
+    app: { getName: () => farsiName },
+    run: [[ENTRY, 'upstream.exe'], [upstreamLegacy, 'upstream-legacy.exe'], [farsiLegacy, 'old-beta.exe']],
+  });
+  const a = createAutostart({ app: f.app, platform: 'win32', entryName: farsiId, execPath: 'farsi.exe' });
+  assert.equal(a.apply(true), true);
+  assert.equal(f.run.get(ENTRY), 'upstream.exe');
+  assert.equal(f.run.get(upstreamLegacy), 'upstream-legacy.exe');
+  assert.equal(f.run.get(farsiId), '"farsi.exe" --autostart');
+  assert.equal(f.run.has(farsiLegacy), false);
+  assert.equal(a.apply(false), true);
+  assert.deepEqual([...f.run], [[ENTRY, 'upstream.exe'], [upstreamLegacy, 'upstream-legacy.exe']]);
+});
+
+test('Farsi beta uses a separate default profile and the same ID for notifications and login', () => {
+  const main = fs.readFileSync(path.join(__dirname, 'main-companion.js'), 'utf8');
+  assert.ok(main.includes("const FARSI_APP_NAME = 'Farsi Desktop Companion'"));
+  assert.ok(main.includes("const FARSI_APP_ID = 'org.farsidesktopcompanion.beta'"));
+  assert.ok(main.includes('app.setName(FARSI_APP_NAME)'));
+  assert.ok(main.includes("path.join(app.getPath('appData'), FARSI_APP_NAME)"));
+  assert.ok(main.includes('createAutostart({ app, entryName: FARSI_APP_ID'));
+  assert.ok(main.includes('app.setAppUserModelId(FARSI_APP_ID)'));
+});
